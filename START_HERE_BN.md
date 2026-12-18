@@ -8,7 +8,7 @@
 
 1. পুরোনো server-এ `Ctrl+C` দাও। আগে Atlas/database-এর একটি যাচাই করা backup রাখো।
 2. নতুন ZIP আলাদা folder-এ extract করো। পুরোনো `.env` নতুন `package.json`-এর পাশে copy করো। **একই Atlas database name রাখবে।**
-3. আগে 3.4 বা পরের সংস্করণ ব্যবহার করলে `.college-auth-key` ও `.college-backup-key`-ও আগের জায়গা থেকে copy করো। Private environment variable দিয়ে key দেওয়া থাকলে সেই একই value রাখবে। **পুরোনো encrypted data-এর জন্য নতুন key বানাবে না।**
+3. আগে 3.4 বা পরের সংস্করণ ব্যবহার করলে encrypted backup restore করার জন্য আগের `.college-backup-key` copy করো। Private environment variable দিয়ে backup key দেওয়া থাকলে একই value রাখবে। **পুরোনো encrypted backup-এর জন্য নতুন key বানাবে না।**
 4. নতুন folder-এর terminal-এ চালাও:
 
 ```powershell
@@ -19,7 +19,7 @@ npm run dev
 
 তারপর **http://localhost:5173** খোলো। `.env`-এ অন্য port/origin থাকলে terminal-এ দেখানো URL ব্যবহার করো। **আগের college-এর জন্য `setup:principal` আবার চালাবে না।**
 
-এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, বর্তমান enrollment snapshot, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না; security setup-এর প্রথমবার পুরোনো sessions বন্ধ হবে। সবাই আগের email/ID ও password দিয়ে ঢুকে **নতুন ১২–১২৮ অক্ষরের password** বেছে নেবে। এরপর Principal, Super Administrator ও Accountant authenticator সেটআপ করবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
+এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না। আগের authenticator enrollment ও recovery-code data নিষ্ক্রিয় করে পরিষ্কার করবে, পুরোনো sessions বন্ধ করবে এবং প্রত্যেক existing user-কে login-এর পরে **নতুন ১২–১২৮ অক্ষরের password** বেছে নিতে বলবে। সব role শুধু email/ID ও password দিয়ে login করবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
 
 3.3 বা তার আগের সংস্করণ থেকে প্রথম upgrade-এ setup দুটি private key file তৈরি করবে। এগুলো আলাদা নিরাপদ জায়গায় রেখে দাও। File ও password কারও সঙ্গে chat/email-এ share করার দরকার নেই।
 
