@@ -457,7 +457,7 @@ export async function verifyHardening(
   check(
     (await api("/api/school", passwordOnly.cookie)).status === 401 &&
       (await api("/api/school", changedPassword.cookie)).status === 200,
-    "Password changes require no authenticator code and still revoke prior sessions",
+    "Password changes use the current password only and still revoke prior sessions",
   );
 
   await transaction(() =>
