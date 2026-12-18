@@ -87,7 +87,7 @@ export function SchoolApp() {
       setLoginEnabled(auth.loginEnabled !== false);
       if (
         auth.user &&
-        !auth.user.mustChangePassword &&
+        !auth.user.mustChangePassword
       )
         setData(await api("/api/school"));
       else setData(null);
@@ -129,7 +129,7 @@ export function SchoolApp() {
   useEffect(() => {
     if (
       user?.role !== "student" ||
-      user.mustChangePassword ||
+      user.mustChangePassword
     )
       return;
     let active = true,
