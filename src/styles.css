@@ -3666,25 +3666,6 @@ a svg {
   font: inherit;
   width: 100%;
 }
-.authenticator-secret {
-  padding: 16px;
-  background: #eef6f3;
-  border-radius: 10px;
-}
-.authenticator-secret code {
-  display: block;
-  overflow-wrap: anywhere;
-  user-select: all;
-  font-size: 16px;
-  margin: 12px 0;
-}
-.recovery-codes {
-  display: grid;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  overflow-wrap: anywhere;
-}
 .security-check {
   display: flex;
   align-items: start;
