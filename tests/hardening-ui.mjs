@@ -208,13 +208,12 @@ try {
     role: "principal",
     assignedClasses: [],
     assignedSubjects: [],
-    mfaEnabled: false,
   };
   await render(Login, { onLogin: () => {}, loginEnabled: true });
   check(
     !document.getElementById("login-code") &&
-      !document.body.textContent.includes("Authenticator / recovery code"),
-    "Login form requests only account credentials",
+      !document.querySelector('input[autocomplete="one-time-code"]'),
+    "Login form requests only account email/ID and password",
   );
 
   for (const flag of ["mustChangePassword"]) {
