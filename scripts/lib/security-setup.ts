@@ -1,26 +1,10 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { audit, database, transaction } from "../../db";
-import { authKeyPath, openMfaSecret, sealMfaSecret } from "../../server/mfa";
 import { backupKey, backupKeyPath } from "./backup-crypto";
 
 export async function setupSecurity() {
   const db = database();
-  const users = await db.find("users");
-  const enabled = users.find((user) => user.mfa_secret);
-  if (!process.env.AUTH_ENCRYPTION_KEY && !existsSync(authKeyPath())) {
-    if (enabled)
-      throw new Error(
-        "Restore the original .college-auth-key before setup. Existing authenticator secrets must not be encrypted with a new key.",
-      );
-    writeFileSync(authKeyPath(), randomBytes(32).toString("hex") + "\n", {
-      mode: 0o600,
-      flag: "wx",
-    });
-  }
-  // Validate the configured key without ever printing it.
-  if (enabled) openMfaSecret(enabled.mfa_secret);
-  else openMfaSecret(sealMfaSecret("setup-check"));
   if (!process.env.BACKUP_ENCRYPTION_KEY && !existsSync(backupKeyPath()))
     writeFileSync(backupKeyPath(), randomBytes(32).toString("hex") + "\n", {
       mode: 0o600,
@@ -37,7 +21,26 @@ export async function setupSecurity() {
     });
     const formerPrincipals = new Set(privateRows.map((row) => row.user_id));
     for (const user of await db.find("users")) {
-      const values: Record<string, unknown> = {};
+      const values: Record<string, unknown> = {
+        mfa_secret: null,
+        mfa_pending_secret: null,
+        mfa_pending_expires: null,
+        mfa_last_step: null,
+        mfa_recovery_hashes: [],
+        mfa_enabled_at: null,
+      };
+      const hadAuthenticator =
+        !!user.mfa_secret ||
+        !!user.mfa_pending_secret ||
+        !!user.mfa_recovery_hashes?.length;
+      if (hadAuthenticator)
+        await audit(
+          "account_audit",
+          "owner-cli",
+          user.id,
+          "authenticator-disabled",
+          { reason: "two-factor-authentication-removed" },
+        );
       if (
         ["principal", "admin"].includes(user.role) ||
         formerPrincipals.has(user.id)
