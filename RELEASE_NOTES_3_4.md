@@ -18,9 +18,8 @@ This release completes the five verified audit fixes, adds account security and 
 - Staff-issued and reset credentials expire after seven days. Users must choose a 12–128 character personal password before college data is available.
 - The one-time upgrade signs existing users out and requires a personal password change after their next credential check. Existing email/legacy IDs remain valid.
 - Password hashes are versioned PBKDF2-SHA256 at 600,000 iterations. Legacy hashes remain compatible and rehash on successful login.
-- Principal/admin/accountant roles require a time-based authenticator. Other roles can opt in. Secrets are encrypted at rest; recovery codes are hashed and single-use; used TOTP steps cannot be replayed.
-- Password and MFA changes revoke old sessions as appropriate. Password/MFA attempts share account and IP throttles. No public signup is added.
-- Owner CLI recovery is available through `reset:admin` and `reset:mfa`; portal accounts cannot use it to impersonate another Principal.
+- Password changes revoke old sessions as appropriate. Sign-in and password-change attempts share account and IP throttles. No public signup is added.
+- Owner CLI password recovery is available through `reset:admin`; portal accounts cannot use it to impersonate another Principal.
 
 ## Owner backup operations
 
@@ -39,7 +38,7 @@ npm run db:setup
 npm run dev
 ```
 
-Existing users sign in with their current credentials, choose a new password and complete required MFA. Save recovery codes. Do not run `setup:principal` again. New installations use the instructions in `START_HERE_BN.md` or `README.md`.
+Existing users sign in with their current credentials and choose a new password. Do not run `setup:principal` again. New installations use the instructions in `START_HERE_BN.md` or `README.md`.
 
 Any separately maintained payment client must send a UUID `requestId` and, for electronic payments, a transaction `reference`. Exact retries must reuse the same ID and payload. There is no automatic deduplication of two independently entered cash transactions after closing/reloading the form. Existing receipts are not silently rewritten or deleted.
 
