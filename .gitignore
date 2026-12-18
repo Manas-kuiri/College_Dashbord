@@ -8,7 +8,6 @@ private-uploads/
 *.db
 *.log
 
-.college-auth-key
 backups/
 *.archive.gz
 *.rcbackup
