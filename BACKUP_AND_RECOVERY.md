@@ -25,7 +25,7 @@ MONGORESTORE_PATH="C:/Program Files/MongoDB/Tools/100/bin/mongorestore.exe"
 BACKUP_KEY_FILE="C:/CollegeSecrets/.college-backup-key"
 ```
 
-Use your installed paths. If changing key-file paths, move the **existing keys** to those locations first. Advanced hosting can supply `AUTH_ENCRYPTION_KEY` and `BACKUP_ENCRYPTION_KEY` as private 64-character hexadecimal environment values instead. Never place either in `VITE_` variables, a repository, the browser or a public download.
+Use your installed paths. If changing key-file paths, move the **existing keys** to those locations first. Advanced hosting can supply `BACKUP_ENCRYPTION_KEY` as a private 64-character hexadecimal environment value instead. Never place either in `VITE_` variables, a repository, the browser or a public download.
 
 ## Create an encrypted backup
 
