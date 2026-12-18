@@ -26,10 +26,6 @@ if (simulated) {
 process.env.MONGODB_DB =
   "college_test_" + crypto.randomUUID().replaceAll("-", "");
 process.env.APP_ORIGIN = "http://localhost:5173";
-// The broad workflow suite does not enroll every fixture. The hardening suite below
-// separately exercises the default mandatory MFA roles through the real API.
-process.env.REQUIRE_MFA_ROLES = "";
-process.env.AUTH_ENCRYPTION_KEY = "11".repeat(32);
 process.env.BACKUP_ENCRYPTION_KEY = "22".repeat(32);
 const { initializeDatabase } = await import("../db/schema");
 const { database, closeDatabase, transaction, mongo } = await import("../db");
