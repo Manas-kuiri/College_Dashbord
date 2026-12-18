@@ -11,13 +11,6 @@ import {
 } from "../../lib/academic-reports";
 import { dispatchRequest } from "../../server/api";
 import { sessionCookie } from "../../server/security";
-import {
-  mfaRequiredFor,
-  openMfaSecret,
-  sealMfaSecret,
-  totpCode,
-} from "../../server/mfa";
-import { resetAuthenticator } from "../../scripts/reset-mfa";
 import { setupSecurity } from "../../scripts/lib/security-setup";
 
 export async function verifyHardening(
@@ -449,83 +442,24 @@ export async function verifyHardening(
     "Expired temporary credentials cannot create a new session",
   );
 
+  const passwordOnly = requireOK(await login("b"));
   check(
-    totpCode("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", 1, 8) === "94287082",
-    "TOTP implementation matches the independent RFC 6238 SHA-1 test vector",
+    !!passwordOnly.cookie &&
+      (await api("/api/school", passwordOnly.cookie)).status === 200,
+    "Principal can sign in and access college data using only the existing password",
   );
-  const sealed = sealMfaSecret("test-secret");
+  const changedPassword = requireOK(
+    await api("/api/auth", passwordOnly.cookie, {
+      action: "password",
+      currentPassword: password,
+      newPassword: "Principal-Password-Changed-2026",
+    }),
+  );
   check(
-    openMfaSecret(sealed) === "test-secret" && !sealed.includes("test-secret"),
-    "Authenticator secrets are authenticated and encrypted at rest",
+    (await api("/api/school", passwordOnly.cookie)).status === 401 &&
+      (await api("/api/school", changedPassword.cookie)).status === 200,
+    "Password changes require no authenticator code and still revoke prior sessions",
   );
-  const policy = process.env.REQUIRE_MFA_ROLES;
-  delete process.env.REQUIRE_MFA_ROLES;
-  try {
-    check(
-      ["principal", "admin", "accountant"].every(mfaRequiredFor) &&
-        !mfaRequiredFor("student"),
-      "Default MFA policy covers Principal, legacy administrator and Accounts roles",
-    );
-    check(
-      (await api("/api/school", actor)).status === 403 &&
-        (await api("/api/auth", actor)).data.user.mfaSetupRequired,
-      "Required MFA enrollment is enforced by the API, not only the interface",
-    );
-    const setup = requireOK(
-      await api("/api/security", actor, { action: "begin", password }),
-    );
-    check(
-      (
-        await api("/api/security", actor, {
-          action: "enable",
-          password,
-          code: "invalid",
-        })
-      ).status === 401,
-      "Authenticator enrollment requires proof of a current code",
-    );
-    const code = totpCode(setup.data.secret, Math.floor(Date.now() / 30000));
-    const enabled = requireOK(
-      await api("/api/security", actor, { action: "enable", password, code }),
-    );
-    check(
-      enabled.data.recoveryCodes.length === 8 &&
-        (await api("/api/school", actor)).status === 401 &&
-        (await api("/api/school", enabled.cookie)).status === 200,
-      "MFA enrollment returns one-use recovery codes and replaces pre-enrollment sessions",
-    );
-    check(
-      (await login("b")).status === 401 &&
-        (await login("b", code)).status === 401,
-      "Password alone and an already-consumed TOTP code cannot sign in",
-    );
-    const recovery = requireOK(await login("b", enabled.data.recoveryCodes[0]));
-    check(
-      !!recovery.cookie &&
-        (await login("b", enabled.data.recoveryCodes[0])).status === 401,
-      "A recovery code works once and cannot be replayed",
-    );
-    const accountView = requireOK(await api("/api/accounts", recovery.cookie));
-    check(
-      !JSON.stringify(accountView.data).includes(setup.data.secret) &&
-        !JSON.stringify(accountView.data).includes(
-          enabled.data.recoveryCodes[1],
-        ),
-      "Account lists never expose authenticator secrets or recovery codes",
-    );
-    await resetAuthenticator(actors.b.id, actors.b.email);
-    check(
-      (await api("/api/auth", recovery.cookie)).data.user === null &&
-        (await login("b")).status === 200,
-      "Owner-only authenticator recovery revokes sessions while preserving the password",
-    );
-    check(
-      (await db.first("users", { id: actors.b.id }))?.role === "principal",
-      "Authenticator recovery cannot change the account role",
-    );
-  } finally {
-    process.env.REQUIRE_MFA_ROLES = policy ?? "";
-  }
 
   await transaction(() =>
     db.upsert(
