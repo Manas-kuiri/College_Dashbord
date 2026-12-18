@@ -13,7 +13,7 @@ See [STAFF_REGISTRATION.md](STAFF_REGISTRATION.md) for the permission table and 
 
 ## Upgrade
 
-Stop the old server and retain a verified backup. Extract into a fresh folder, copy the existing `.env` and preserve the existing `.college-auth-key` and `.college-backup-key` (or equivalent private environment values). In the folder containing `package.json`, run:
+Stop the old server and retain a verified backup. Extract into a fresh folder, copy the existing `.env` and preserve the existing `.college-backup-key` (or equivalent private environment value) for encrypted backups. In the folder containing `package.json`, run:
 
 ```powershell
 npm install
@@ -21,7 +21,7 @@ npm run db:setup
 npm run dev
 ```
 
-Keep the same database name. Do not run `setup:principal` again for an existing installation. Setup from v3.4 preserves completed password changes/MFA; installations predating v3.4 also receive its one-time security migration. All new registrations require the updated frontend and API together.
+Keep the same database name. Do not run `setup:principal` again for an existing installation. Setup from v3.4 preserves completed password changes; installations predating v3.4 also receive its one-time security migration. The current password-only release clears obsolete authenticator enrollment data. All new registrations require the updated frontend and API together.
 
 ## Verification
 
