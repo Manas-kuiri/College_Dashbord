@@ -11,13 +11,6 @@ import {
 } from "../../lib/academic-reports";
 import { dispatchRequest } from "../../server/api";
 import { sessionCookie } from "../../server/security";
-import {
-  mfaRequiredFor,
-  openMfaSecret,
-  sealMfaSecret,
-  totpCode,
-} from "../../server/mfa";
-import { resetAuthenticator } from "../../scripts/reset-mfa";
 import { setupSecurity } from "../../scripts/lib/security-setup";
 
 export async function verifyHardening(
@@ -104,7 +97,7 @@ export async function verifyHardening(
     });
   });
   const actor = actors.b.cookie;
-  const login = (who: string, code?: string) =>
+  const login = (who: string) =>
     api("/api/auth", "", {
       action: "login",
       role:
@@ -115,7 +108,6 @@ export async function verifyHardening(
             : "principal",
       email: actors[who].email,
       password,
-      ...(code ? { code } : {}),
     });
 
   requireOK(
@@ -449,83 +441,6 @@ export async function verifyHardening(
     "Expired temporary credentials cannot create a new session",
   );
 
-  check(
-    totpCode("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", 1, 8) === "94287082",
-    "TOTP implementation matches the independent RFC 6238 SHA-1 test vector",
-  );
-  const sealed = sealMfaSecret("test-secret");
-  check(
-    openMfaSecret(sealed) === "test-secret" && !sealed.includes("test-secret"),
-    "Authenticator secrets are authenticated and encrypted at rest",
-  );
-  const policy = process.env.REQUIRE_MFA_ROLES;
-  delete process.env.REQUIRE_MFA_ROLES;
-  try {
-    check(
-      ["principal", "admin", "accountant"].every(mfaRequiredFor) &&
-        !mfaRequiredFor("student"),
-      "Default MFA policy covers Principal, legacy administrator and Accounts roles",
-    );
-    check(
-      (await api("/api/school", actor)).status === 403 &&
-        (await api("/api/auth", actor)).data.user.mfaSetupRequired,
-      "Required MFA enrollment is enforced by the API, not only the interface",
-    );
-    const setup = requireOK(
-      await api("/api/security", actor, { action: "begin", password }),
-    );
-    check(
-      (
-        await api("/api/security", actor, {
-          action: "enable",
-          password,
-          code: "invalid",
-        })
-      ).status === 401,
-      "Authenticator enrollment requires proof of a current code",
-    );
-    const code = totpCode(setup.data.secret, Math.floor(Date.now() / 30000));
-    const enabled = requireOK(
-      await api("/api/security", actor, { action: "enable", password, code }),
-    );
-    check(
-      enabled.data.recoveryCodes.length === 8 &&
-        (await api("/api/school", actor)).status === 401 &&
-        (await api("/api/school", enabled.cookie)).status === 200,
-      "MFA enrollment returns one-use recovery codes and replaces pre-enrollment sessions",
-    );
-    check(
-      (await login("b")).status === 401 &&
-        (await login("b", code)).status === 401,
-      "Password alone and an already-consumed TOTP code cannot sign in",
-    );
-    const recovery = requireOK(await login("b", enabled.data.recoveryCodes[0]));
-    check(
-      !!recovery.cookie &&
-        (await login("b", enabled.data.recoveryCodes[0])).status === 401,
-      "A recovery code works once and cannot be replayed",
-    );
-    const accountView = requireOK(await api("/api/accounts", recovery.cookie));
-    check(
-      !JSON.stringify(accountView.data).includes(setup.data.secret) &&
-        !JSON.stringify(accountView.data).includes(
-          enabled.data.recoveryCodes[1],
-        ),
-      "Account lists never expose authenticator secrets or recovery codes",
-    );
-    await resetAuthenticator(actors.b.id, actors.b.email);
-    check(
-      (await api("/api/auth", recovery.cookie)).data.user === null &&
-        (await login("b")).status === 200,
-      "Owner-only authenticator recovery revokes sessions while preserving the password",
-    );
-    check(
-      (await db.first("users", { id: actors.b.id }))?.role === "principal",
-      "Authenticator recovery cannot change the account role",
-    );
-  } finally {
-    process.env.REQUIRE_MFA_ROLES = policy ?? "";
-  }
 
   await transaction(() =>
     db.upsert(
@@ -557,6 +472,20 @@ export async function verifyHardening(
     (await db.find("users")).map((row) => [row.id, row.password_hash]),
   );
   const studentCount = await db.count("students");
+  await transaction(() =>
+    db.update(
+      "users",
+      { id: actors.b.id },
+      {
+        mfa_secret: "legacy-encrypted-authenticator-secret",
+        mfa_pending_secret: "legacy-pending-secret",
+        mfa_pending_expires: Date.now() + 600000,
+        mfa_last_step: 123456,
+        mfa_recovery_hashes: ["legacy-recovery-hash"],
+        mfa_enabled_at: new Date().toISOString(),
+      },
+    ),
+  );
   await setupSecurity();
   check(
     (await db.first("users", { id: actors.a.id }))?.principal_protected &&
@@ -573,6 +502,23 @@ export async function verifyHardening(
       (await db.count("sessions")) === 0,
     "First security setup preserves credentials and students while revoking old sessions",
   );
+  const migrated = await db.first("users", { id: actors.b.id });
+  check(
+    migrated?.mfa_secret === null &&
+      migrated?.mfa_pending_secret === null &&
+      migrated?.mfa_pending_expires === null &&
+      migrated?.mfa_last_step === -1 &&
+      Array.isArray(migrated?.mfa_recovery_hashes) &&
+      migrated?.mfa_recovery_hashes.length === 0 &&
+      migrated?.mfa_enabled_at === null,
+    "Database setup clears old authenticator data from existing accounts",
+  );
+  const passwordOnlyLogin = await login("b");
+  check(
+    passwordOnlyLogin.status === 200 && !!passwordOnlyLogin.cookie,
+    "An existing Principal signs in using the existing password alone after migration",
+  );
+  await transaction(() => db.remove("sessions", { user_id: actors.b.id }));
   await transaction(async () => {
     await db.update(
       "users",
