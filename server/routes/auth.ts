@@ -1,7 +1,6 @@
 import { ensureCollegeCatalog } from "@/server/college-catalog";
 import { database, audit } from "@/db";
 import { needsPasswordRehash } from "@/lib/passwords";
-import { consumeMfaCode } from "../mfa";
 import {
   throttleKeys,
   isThrottled,
@@ -92,13 +91,6 @@ export async function POST(request: Request) {
         throw new ApiError(
           "Choose a different password from your temporary or previous password.",
         );
-      if (!(await consumeMfaCode(row, body.code))) {
-        await failedAttempt(keys);
-        throw new ApiError(
-          "Enter a fresh authenticator code or unused recovery code.",
-          401,
-        );
-      }
       await db.update(
         "users",
         { id: user.id },
@@ -203,13 +195,6 @@ export async function POST(request: Request) {
         "Your temporary password has expired. Contact the college office or Principal for a new one.",
         403,
       );
-    if (!(await consumeMfaCode(row, body.code))) {
-      await failedAttempt(keys);
-      throw new ApiError(
-        "Enter a fresh authenticator code or unused recovery code to finish signing in.",
-        401,
-      );
-    }
     if (needsPasswordRehash(row.password_hash))
       await db.update(
         "users",
