@@ -19,7 +19,7 @@ npm run dev
 
 তারপর **http://localhost:5173** খোলো। `.env`-এ অন্য port/origin থাকলে terminal-এ দেখানো URL ব্যবহার করো। **আগের college-এর জন্য `setup:principal` আবার চালাবে না।**
 
-এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, বর্তমান enrollment snapshot, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না; security setup-এর প্রথমবার পুরোনো sessions বন্ধ হবে। সবাই আগের email/ID ও password দিয়ে ঢুকে **নতুন ১২–১২৮ অক্ষরের password** বেছে নেবে। পুরোনো authenticator enforcement বন্ধ হবে এবং legacy MFA enrollment fields পরিষ্কার হবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
+এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, বর্তমান enrollment snapshot, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না; security setup-এর প্রথমবার পুরোনো sessions বন্ধ হবে। সবাই আগের email/ID ও password দিয়ে ঢুকে **নতুন ১২–১২৮ অক্ষরের password** বেছে নেবে। পুরোনো অতিরিক্ত sign-in data পরিষ্কার হবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
 
 3.3 বা তার আগের সংস্করণ থেকে প্রথম upgrade-এ setup দুটি private key file তৈরি করবে। এগুলো আলাদা নিরাপদ জায়গায় রেখে দাও। File ও password কারও সঙ্গে chat/email-এ share করার দরকার নেই।
 
