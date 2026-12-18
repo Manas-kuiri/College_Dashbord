@@ -1,11 +1,11 @@
 # Backup and recovery — Raghunathpur College 3.5
 
-These are server-owner commands. The portal cannot download a full database backup, reset another Principal's credentials or disable another user's authenticator. A backup includes private student/staff documents, HR/payroll information, password hashes and Principal attendance, so keep it accessible only to authorized server owners.
+These are server-owner commands. The portal cannot download a full database backup or reset another Principal's credentials. A backup includes private student/staff documents, HR/payroll information, password hashes and Principal attendance, so keep it accessible only to authorized server owners.
 
 ## One-time preparation
 
-1. Run `npm run db:setup` against the intended college database. It creates private `.college-auth-key` and `.college-backup-key` files if this is the first security setup. It refuses to replace a missing authenticator key when enrolled users exist.
-2. Preserve both files in a separate private recovery location. The auth key decrypts authenticator secrets; the backup key decrypts `.rcbackup` archives. Neither file is included in those archives. `.env` and the application source must also be preserved separately.
+1. Run `npm run db:setup` against the intended college database. It creates a private `.college-backup-key` file if this is the first backup setup.
+2. Preserve this key in a separate private recovery location. It decrypts `.rcbackup` archives and is not included in those archives. `.env` and the application source must also be preserved separately.
 3. On Windows, restrict the project, temporary folder and backup folder using the owner's filesystem permissions. POSIX file modes do not replace Windows ACLs. On a hosted server, use private persistent storage or secret environment variables; do not store keys only in an ephemeral release directory.
 4. Install the official [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools) on the server and make `mongodump` and `mongorestore` available in PATH. These are separate from Node/npm and from MongoDB Compass. Use a Tools version compatible with your cluster.
 5. Use a database user permitted to read all source collections. Restore additionally needs permission to create/write the new destination and initialize its indexes/validators. Runtime read/write access is not automatically sufficient for owner recovery operations.
@@ -22,7 +22,6 @@ Alternatively, add the actual executable paths to `.env`, quoting spaces:
 ```dotenv
 MONGODUMP_PATH="C:/Program Files/MongoDB/Tools/100/bin/mongodump.exe"
 MONGORESTORE_PATH="C:/Program Files/MongoDB/Tools/100/bin/mongorestore.exe"
-AUTH_KEY_FILE="C:/CollegeSecrets/.college-auth-key"
 BACKUP_KEY_FILE="C:/CollegeSecrets/.college-backup-key"
 ```
 
@@ -77,12 +76,12 @@ The live `.env` is not changed. The command does not connect the portal to the r
 
 ## Required restore drill
 
-Create a separate copy of the app with a separate port/origin and its `.env` pointing to the restored **test** database. Preserve the backup's matching `.college-auth-key` so existing authenticators can decrypt; keep the matching backup key for future recovery. Never expose the test instance publicly with live personal data.
+Create a separate copy of the app with a separate port/origin and its `.env` pointing to the restored **test** database. Keep the matching backup key for future recovery. Never expose the test instance publicly with live personal data.
 
 Confirm:
 
 - Source/restore record counts match; the command verifies every collection count recorded in the manifest.
-- A Principal and a student can sign in with their expected security steps. Old sessions do not work. Password and MFA owner recovery behave as intended.
+- A Principal and a student can sign in with their passwords. Old sessions do not work. Password recovery behaves as intended.
 - Sample student and staff photos, signatures and documents open only for permitted accounts. Pending staff stay pending; removed staff cannot sign in; staff profile revisions and joining dates match.
 - Fee balances, paid/voided receipts and void audit details match.
 - Historical semester marks and attendance are intact after promotions.
@@ -92,12 +91,11 @@ Record the restore date, backup filename, target database and operator/result pr
 
 ## Account recovery
 
-- Known password: **ACCOUNT → Change password**. A fresh authenticator/recovery code is required if MFA is enabled.
-- Forgotten Principal/admin password: `npm run reset:admin`. Select the approved account and enter a 12–128 character replacement twice. The password changes, sessions are revoked and an audit event is recorded; the role, email and existing MFA remain.
-- Lost authenticator and all recovery codes: verify the account holder, then `npm run reset:mfa`. Confirm the exact email twice. It clears that user's MFA enrollment/recovery codes and sessions, without changing role or password. Required roles must enroll again.
+- Known password: **ACCOUNT → Change password**. Enter the current password and a new 12–128 character password.
+- Forgotten Principal/admin password: `npm run reset:admin`. Select the approved account and enter a 12–128 character replacement twice. The password changes, sessions are revoked and an audit event is recorded; the role, email and college records remain unchanged.
 - Other staff/students: an authorized Principal can issue a temporary password through account management. It expires after seven days and must be changed at sign-in. Protected current/former Principal accounts require owner recovery.
 
-Owner commands require existing server/database access. No public self-registration or password-reset endpoint is introduced. Never share recovery codes, encryption keys or the database URI in support screenshots.
+Owner commands require existing server/database access. No public self-registration or password-reset endpoint is introduced. Never share encryption keys or the database URI in support screenshots.
 
 ## Validation limits
 
