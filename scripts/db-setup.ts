@@ -11,7 +11,7 @@ try {
   await setupSecurity();
   await ensureWorkspaceUpgrade();
   console.log(
-    "MongoDB ready: staff registration, private documents, college departments and offices configured.\nKeep .college-auth-key private and preserve it during upgrades and recovery.\nNew college only: npm run setup:principal\nExisting college: npm run dev",
+    "MongoDB ready: staff registration, private documents, college departments and offices configured.\nKeep .college-backup-key private and preserve it for encrypted backups.\nNew college only: npm run setup:principal\nExisting college: npm run dev",
   );
 } catch (error) {
   console.error(
