@@ -1,0 +1,891 @@
+/* Full-screen campus identity with a restrained, readable sign-in surface. */
+.college-login {
+  --rc-forest: #204d43;
+  --rc-muted: #596b64;
+  --rc-gold: #edd7a8;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 clamp(20px, 4.5vw, 72px);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+  background: #153b34;
+}
+.rc-login-backdrop .campus-backdrop-shade {
+  background:
+    linear-gradient(90deg, #071f24cc, #12312b66 58%, #102d275c),
+    linear-gradient(0deg, #082622cc, transparent 60%, #08262266);
+}
+.rc-login-backdrop .campus-backdrop-image {
+  animation:
+    rc-photo-reveal 0.7s ease both,
+    rc-campus-drift 30s ease-in-out infinite alternate;
+}
+.rc-login-header,
+.rc-login-main,
+.rc-login-footer {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.rc-login-header {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid #ffffff26;
+}
+.rc-college-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.rc-college-identity > .college-logo {
+  padding: 3px;
+  background: #fff;
+  border-radius: 12px;
+}
+.rc-college-identity > div {
+  min-width: 0;
+}
+.rc-college-identity strong {
+  display: block;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+}
+.rc-college-identity > div > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+  color: #deebe6;
+  font-size: 0.75rem;
+}
+.rc-college-identity i {
+  width: 3px;
+  height: 3px;
+  background: #d6e4db;
+  border-radius: 50%;
+}
+.rc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.rc-portal-label {
+  font-size: 0.6875rem;
+  letter-spacing: 1.6px;
+  color: #e2ece7;
+  font-weight: 600;
+}
+.rc-motion-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+  background: #ffffff0d;
+  color: #fff;
+}
+.rc-motion-button:hover:not(:disabled) {
+  background: #ffffff24;
+}
+.rc-website-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.rc-website-link:hover {
+  color: var(--rc-gold);
+}
+.rc-login-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 424px);
+  gap: clamp(40px, 6vw, 112px);
+  align-items: center;
+  padding-block: 30px;
+}
+.rc-campus-story {
+  min-width: 0;
+  max-width: 570px;
+  padding-block: 20px;
+  animation: rc-login-arrive 0.55s both;
+}
+.rc-campus-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.75rem;
+}
+.rc-est {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.rc-est > span {
+  width: 6px;
+  height: 6px;
+  background: var(--rc-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #edd7a81a;
+}
+.rc-campus-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e2ece7;
+}
+.rc-campus-copy {
+  padding-block: 28px;
+}
+.rc-overline {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  line-height: 1.6;
+}
+.rc-campus-copy > .rc-overline {
+  color: var(--rc-gold);
+}
+.rc-campus-copy h1 {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 3.25vw, 2.875rem);
+  line-height: 1.22;
+  letter-spacing: -1.4px;
+  margin: 16px 0 20px;
+  text-wrap: balance;
+}
+.rc-campus-copy h1 em {
+  color: var(--rc-gold);
+  font-weight: 500;
+  font-style: normal;
+}
+.rc-campus-copy > p {
+  color: #edf3ef;
+  max-width: 430px;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.rc-campus-bottom {
+  max-width: 450px;
+  border-top: 1px solid #ffffff38;
+  padding-top: 22px;
+}
+.rc-highlight-panel {
+  display: flex;
+  gap: 13px;
+  min-height: 106px;
+  animation: rc-highlight-change 0.25s both;
+}
+.rc-highlight-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #ffffff12;
+  color: var(--rc-gold);
+}
+.rc-highlight-panel .rc-overline {
+  font-size: 0.625rem;
+  color: #d5e5de;
+  letter-spacing: 1.3px;
+}
+.rc-highlight-panel h2 {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 3px 0 5px;
+  letter-spacing: 0;
+}
+.rc-highlight-panel p {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #deebe4;
+  max-width: 360px;
+}
+.rc-highlight-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rc-highlight-options button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: #ffffff08;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  color: #e4eee8;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.rc-highlight-options button[aria-pressed="true"] {
+  background: #f5eddb;
+  color: #23453b;
+  border-color: #f5eddb;
+}
+.rc-highlight-options button:hover:not([aria-pressed="true"]) {
+  background: #ffffff24;
+  transform: translateY(-2px);
+}
+.rc-option-number {
+  font-size: 0.6875rem;
+  opacity: 0.85;
+}
+.rc-highlight-options svg {
+  flex-shrink: 0;
+}
+.rc-photo-picker {
+  margin-top: 32px;
+}
+.rc-photo-picker-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #dfebe5;
+  margin-bottom: 10px;
+}
+.rc-photo-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rc-photo-picker button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 9px;
+  border: 1px solid #ffffff4d;
+  color: #fff;
+  background: #103c354d;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.rc-photo-picker button[aria-pressed="true"] {
+  background: #ffffff21;
+  border-color: var(--rc-gold);
+}
+.rc-photo-picker button:hover {
+  background: #ffffff2e;
+}
+.rc-photo-picker img {
+  object-fit: cover;
+  border-radius: 5px;
+}
+.rc-photo-picker svg {
+  color: var(--rc-gold);
+}
+.rc-signin-section {
+  width: 100%;
+  min-width: 0;
+  padding: 28px 30px;
+  color: #243e36;
+  border: 1px solid #ffffff;
+  border-radius: 20px;
+  background: #fffffff5;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 90px #001a2440;
+  animation: rc-login-arrive 0.55s 0.08s both;
+}
+.rc-signin-topline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.rc-signin-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--rc-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+}
+.rc-mini-line {
+  flex: 1;
+  height: 1px;
+  background: #dae3dc;
+}
+.rc-welcome > .college-logo {
+  float: right;
+  padding: 2px;
+  margin: 0 0 10px 12px;
+}
+.rc-welcome > .rc-overline {
+  color: #62765e;
+  font-size: 0.625rem;
+  letter-spacing: 1.35px;
+}
+.rc-welcome h2 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+  margin: 6px 0 8px;
+}
+.rc-welcome > p:last-child {
+  clear: both;
+  font-size: 0.875rem;
+  color: var(--rc-muted);
+}
+.rc-login-form {
+  margin-top: 22px;
+}
+.rc-login-form fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.rc-quick-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e0e7e0;
+  border-radius: 10px;
+  background: #edf2ed;
+  margin-bottom: 18px;
+}
+.rc-quick-roles button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #596c62;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.rc-quick-roles button svg {
+  flex-shrink: 0;
+}
+.rc-quick-roles button[aria-pressed="true"] {
+  background: white;
+  color: #204d43;
+  border-color: #dbe4da;
+  box-shadow: 0 2px 5px #1b392b0c;
+  font-weight: 600;
+}
+.rc-quick-roles button:hover:not(:disabled) {
+  color: #204d43;
+  background: #ffffffb3;
+}
+.rc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.rc-field > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.rc-field small {
+  color: var(--rc-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.rc-role-select,
+.rc-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.rc-field input,
+.rc-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #b9c7bd;
+  border-radius: 8px;
+  background: #fff;
+  color: #283f36;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 11px 12px;
+  outline: none;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.rc-field input::placeholder {
+  color: #68786d;
+  opacity: 1;
+}
+.rc-field input:focus,
+.rc-field select:focus {
+  border-color: #315f4f;
+  box-shadow: 0 0 0 3px #315f4f1a;
+}
+.rc-field select {
+  appearance: none;
+  padding-right: 38px;
+}
+.rc-role-select > svg {
+  position: absolute;
+  right: 13px;
+  pointer-events: none;
+  color: #5d7163;
+}
+.rc-input > svg {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+  color: #6c7d70;
+}
+.rc-input:focus-within > svg {
+  color: #315f4f;
+}
+.rc-input input {
+  padding-left: 40px;
+}
+.rc-input:has(.rc-password-toggle) input {
+  padding-right: 48px;
+}
+.rc-password-toggle {
+  position: absolute;
+  right: 3px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: #5d7163;
+  background: transparent;
+}
+.rc-password-toggle:hover {
+  background: #edf2e9;
+  color: #234d3a;
+}
+.rc-role-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--rc-muted);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  margin: -6px 0 16px;
+  animation: rc-highlight-change 0.2s both;
+}
+.rc-role-hint > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #77916a;
+  flex-shrink: 0;
+}
+.rc-field-help {
+  color: var(--rc-muted);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  margin: -5px 0 14px;
+}
+.rc-login-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: -2px 0 14px;
+  font-size: 0.75rem;
+}
+.rc-login-support > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #61715f;
+}
+.rc-login-support button {
+  background: transparent;
+  border: 0;
+  color: #315b45;
+  font-weight: 500;
+  padding: 7px 0;
+  min-height: 32px;
+}
+.rc-login-support button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rc-signin-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 1px solid #204d43;
+  border-radius: 8px;
+  background: #204d43;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 3px 8px #204d4314;
+}
+.rc-signin-button:hover:not(:disabled) {
+  background: #2b6051;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px #204d4326;
+}
+.rc-signin-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+.rc-signin-button > svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.rc-signin-button:hover:not(:disabled) > svg:not(.spin) {
+  transform: translateX(3px);
+}
+.rc-login-error {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: #fff0eb;
+  color: #91371f;
+  border: 1px solid #ebcbbb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  margin-bottom: 14px;
+}
+.rc-login-error > svg,
+.rc-access-note > svg,
+.rc-signin-badge > svg,
+.rc-login-support svg {
+  flex-shrink: 0;
+}
+.rc-support-details {
+  background: #edf2e9;
+  border: 1px solid #d8e1d4;
+  border-radius: 9px;
+  padding: 14px;
+  margin-top: 15px;
+  animation: rc-highlight-change 0.2s both;
+}
+.rc-support-details strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.rc-support-details p {
+  color: #52664b;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.rc-access-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid #dee6dd;
+  padding-top: 16px;
+  margin-top: 18px;
+  color: #536b4b;
+}
+.rc-access-note p {
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.rc-access-note p > span {
+  color: #66775e;
+}
+.rc-login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 18px;
+  color: #e3ece7;
+  font-size: 0.75rem;
+}
+.rc-login-footer > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rc-footer-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--rc-gold);
+  border-radius: 50%;
+}
+.college-login button:focus-visible,
+.college-login a:focus-visible {
+  outline: 3px solid #c7a665;
+  outline-offset: 3px;
+}
+.rc-campus-story button:focus-visible,
+.rc-login-header button:focus-visible,
+.rc-login-header a:focus-visible {
+  outline-color: #f6dca7;
+}
+.rc-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 10;
+  color: white;
+  background: #204d43;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+.rc-skip-link:focus {
+  top: 12px;
+}
+.rc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes rc-campus-drift {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes rc-photo-reveal {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rc-login-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rc-highlight-change {
+  from {
+    opacity: 0.4;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1100px) {
+  .college-login {
+    padding-inline: 28px;
+  }
+  .rc-login-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    gap: 36px;
+  }
+  .rc-portal-label {
+    display: none;
+  }
+  .rc-campus-copy h1 {
+    font-size: 2.25rem;
+  }
+  .rc-signin-section {
+    padding: 26px;
+  }
+  .rc-option-number {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .rc-login-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+  }
+  .rc-campus-story {
+    max-width: 540px;
+    width: 100%;
+    justify-self: center;
+    padding-block: 0;
+  }
+  .rc-campus-copy {
+    padding: 18px 0 0;
+  }
+  .rc-campus-copy h1 {
+    font-size: 2rem;
+    margin: 10px 0 14px;
+  }
+  .rc-campus-copy > .rc-overline,
+  .rc-campus-bottom {
+    display: none;
+  }
+  .rc-campus-copy > p {
+    max-width: 500px;
+    font-size: 0.875rem;
+  }
+  .rc-photo-picker {
+    margin-top: 18px;
+  }
+  .rc-signin-section {
+    max-width: 540px;
+    justify-self: center;
+    padding: 28px;
+  }
+  .rc-login-backdrop .campus-backdrop-shade {
+    background: linear-gradient(#082b24b3, #082b2499 45%, #082b24cc);
+  }
+  .rc-website-link {
+    display: none;
+  }
+  .rc-login-footer {
+    justify-content: center;
+    text-align: center;
+  }
+  .rc-field input,
+  .rc-field select {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .college-login {
+    padding-inline: 18px;
+  }
+  .rc-login-header {
+    min-height: 84px;
+    gap: 12px;
+  }
+  .rc-college-identity {
+    gap: 10px;
+  }
+  .rc-college-identity > .college-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+  .rc-college-identity strong {
+    font-size: 1rem;
+  }
+  .rc-college-identity > div > span {
+    gap: 4px 6px;
+    font-size: 0.6875rem;
+  }
+  .rc-motion-button {
+    width: 36px;
+    height: 36px;
+  }
+  .rc-campus-copy h1 {
+    font-size: 1.875rem;
+    letter-spacing: -0.9px;
+  }
+  .rc-photo-picker > div {
+    gap: 6px;
+  }
+  .rc-photo-picker button {
+    gap: 6px;
+    padding-right: 7px;
+    font-size: 0.6875rem;
+  }
+  .rc-photo-picker button > img {
+    width: 36px;
+    height: 30px;
+  }
+  .rc-photo-picker button > svg {
+    display: none;
+  }
+  .rc-signin-section {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+  .rc-quick-roles button {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 56px;
+  }
+  .rc-welcome h2 {
+    font-size: 1.625rem;
+  }
+  .rc-login-footer > span:last-child {
+    display: none;
+  }
+}
+@media (max-height: 850px) and (min-width: 861px) {
+  .rc-login-header {
+    min-height: 80px;
+  }
+  .rc-login-main {
+    padding-block: 22px;
+  }
+  .rc-signin-section {
+    padding-block: 22px;
+  }
+  .rc-signin-topline {
+    margin-bottom: 14px;
+  }
+  .rc-login-form {
+    margin-top: 18px;
+  }
+  .rc-access-note {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
+.college-login[data-motion="off"] *,
+.college-login[data-motion="off"] *::before,
+.college-login[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .college-login *,
+  .college-login *::before,
+  .college-login *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

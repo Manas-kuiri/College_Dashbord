@@ -1,0 +1,670 @@
+/* Shared visual system for every authenticated college workspace. */
+.app {
+  --ink: #263c35;
+  --muted: #62736b;
+  --line: #dfe7e0;
+  --radius: 12px;
+  position: relative;
+  isolation: isolate;
+  background: #f5f7f3;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.app.theme-teal {
+  --accent: #2b6859;
+  --accent-dark: #204d43;
+  --accent-soft: #edf4ee;
+  --sidebar: #183f37;
+}
+.dashboard-backdrop .campus-backdrop-shade {
+  background: linear-gradient(#f5f7f3f2, #f5f7f3f7);
+}
+.app .sidebar {
+  width: 250px;
+  background:
+    linear-gradient(160deg, #ffffff08, transparent 50%), var(--sidebar);
+  border-right: 1px solid #ffffff12;
+}
+.app .main-shell {
+  margin-left: 250px;
+}
+.app .brand {
+  padding: 24px 20px;
+  gap: 11px;
+}
+.app .brand-mark {
+  background: #fff;
+  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+}
+.app .brand-mark .college-logo {
+  width: 34px;
+  height: 34px;
+}
+.app .brand strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.app .brand small {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #c5d9d1;
+}
+.app .sidebar-user {
+  padding: 16px 20px;
+  background: #ffffff05;
+}
+.app .sidebar-user strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.app .sidebar-user div > span {
+  font-size: 0.6875rem;
+  color: #c2d8cd;
+  line-height: 1.5;
+}
+.app .sidebar nav {
+  padding: 16px 12px 8px;
+}
+.app .nav-group {
+  margin-bottom: 19px;
+}
+.app .nav-label {
+  font-size: 0.625rem;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: #aacabd;
+  padding-inline: 12px;
+}
+.app .nav-item {
+  min-height: 41px;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #d6e7de;
+}
+.app .nav-item:hover {
+  background: #ffffff0d;
+  color: #fff;
+  transform: translateX(2px);
+}
+.app .nav-item.active {
+  background: #ffffff17;
+  border-color: #ffffff26;
+  font-weight: 600;
+  color: white;
+  box-shadow: inset 3px 0 #dfc18b;
+}
+.app .active-dot {
+  background: #e8cca0;
+}
+.app .nav-item svg {
+  flex-shrink: 0;
+  width: 17px;
+  opacity: 0.95;
+}
+.app .sidebar-logout {
+  font-size: 0.8125rem;
+  padding-block: 14px;
+  color: #f6c3b8;
+}
+.app .sidebar-bottom {
+  font-size: 0.6875rem;
+  color: #c4d9cd;
+  padding-block: 16px;
+}
+.app .brand-tiny {
+  font-size: 1.0625rem;
+  letter-spacing: -0.4px;
+  font-weight: 650;
+}
+.app .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: auto;
+  min-height: 80px;
+  padding: 15px 28px;
+  background: #ffffffed;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #dfe7e0;
+  box-shadow: 0 2px 14px #173f3404;
+}
+.app .topbar-title {
+  min-width: 0;
+  flex: 1;
+}
+.app .topbar-title > div {
+  min-width: 0;
+}
+.app .topbar h1 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.45px;
+  overflow-wrap: anywhere;
+}
+.app .topbar p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.app .topbar-tools {
+  gap: 14px;
+  flex-shrink: 0;
+}
+.app .session-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.app .icon-button {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid #e1e8df;
+  background: #fff;
+  border-radius: 9px;
+  color: #597061;
+}
+.app .icon-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.app .theme-selector {
+  gap: 8px;
+  padding-right: 14px;
+}
+.app .theme-dot {
+  width: 20px;
+  height: 20px;
+}
+.app .theme-dot.teal {
+  background: #2b6859;
+}
+.app .theme-dot.chosen {
+  box-shadow: 0 0 0 2px #b1c5b5;
+}
+.app .top-avatar {
+  width: 35px;
+  height: 35px;
+  font-weight: 600;
+}
+.app .content {
+  padding: 26px 28px 32px;
+  max-width: 1580px;
+}
+.app .workspace-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #204d43;
+  color: white;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+}
+.app .workspace-hero-photo {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  inset: 0;
+}
+.app .workspace-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(100deg, #163e36f5, #173c32c7 60%, #143e34a3);
+}
+.app .workspace-hero-body {
+  min-width: 0;
+  max-width: 590px;
+}
+.app .workspace-college {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 17px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #eaf1e9;
+}
+.app .workspace-college .college-logo {
+  padding: 2px;
+  background: white;
+  border-radius: 7px;
+}
+.app .workspace-hero h2 {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+  margin-bottom: 8px;
+}
+.app .workspace-hero p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #e2ece3;
+}
+.app .workspace-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-top: 15px;
+  font-size: 0.6875rem;
+  color: #ecdbb7;
+}
+.app .workspace-context > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app .workspace-context svg {
+  flex-shrink: 0;
+}
+.app .workspace-hero-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.app .workspace-date {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #edf4eb;
+  font-size: 0.75rem;
+}
+.app .workspace-campus-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.app .workspace-campus-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #fff;
+  color: #284f3e;
+  padding: 9px 12px;
+  min-height: 38px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.app .workspace-campus-actions button > svg:last-child {
+  margin-left: auto;
+}
+.app .workspace-campus-actions button:last-child {
+  background: #ffffff12;
+  border-color: #ffffff66;
+  color: #fff;
+}
+.app .workspace-campus-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #09271b33;
+}
+.app .workspace-campus-actions button:focus-visible {
+  outline-color: #f2d499;
+}
+.app .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.app .stat-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  min-height: 168px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 14px #1d3d3104;
+}
+.app .stat-card > div {
+  min-width: 0;
+}
+.app .stat-accent {
+  height: 2px;
+  opacity: 0.5;
+}
+.app .stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+.app .stat-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.app .stat-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #52695b;
+}
+.app .stat-value {
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+  margin: 5px 0 3px;
+  overflow-wrap: anywhere;
+}
+.app .stat-value-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+}
+.app .stat-detail {
+  font-size: 0.75rem;
+  color: #63786a;
+  line-height: 1.6;
+}
+.app .panel {
+  border-color: var(--line);
+  box-shadow: 0 3px 16px #1c3f2f03;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+.app .panel-head {
+  min-height: 58px;
+  padding: 16px 20px;
+  background: #fdfefd;
+}
+.app .panel-head h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.app .panel-head h2 svg {
+  width: 17px;
+}
+.app .quick-grid {
+  gap: 12px;
+  padding: 18px;
+}
+.app .quick-action {
+  min-height: 90px;
+  border: 1px solid #e0e8df;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: #fafcf9;
+  color: #395747;
+  transition:
+    transform 0.18s,
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.app .quick-action:hover:not(:disabled) {
+  background: #fff;
+  border-color: #a4bda6;
+  box-shadow: 0 5px 16px #264d3110;
+  transform: translateY(-2px);
+}
+.app .quick-action svg {
+  width: 21px;
+  height: 21px;
+}
+.app .approval-banner,
+.app .assignment-banner {
+  border: 1px solid #dce5d9;
+  border-left: 3px solid var(--accent);
+  background: #ffffffed;
+  border-radius: 10px;
+  padding: 17px 20px;
+}
+.app .approval-banner strong,
+.app .assignment-banner strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.app .approval-banner p,
+.app .assignment-banner p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.app .eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+.app .page-intro p,
+.app .hint-box,
+.app .form-hint {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.app .btn {
+  min-height: 38px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.app .btn.tiny {
+  min-height: 32px;
+  font-size: 0.75rem;
+}
+.app .text-button {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.app .field > span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.app input,
+.app select,
+.app textarea {
+  font-size: 0.875rem;
+  font-weight: 400;
+  border-color: #bdcdbf;
+}
+.app th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #506658;
+  background: #f6f9f4;
+}
+.app td {
+  font-size: 0.875rem;
+}
+.app tr {
+  transition: background 0.15s;
+}
+.app .badge {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.app .footer {
+  font-size: 0.6875rem;
+  color: #63766b;
+  border-top: 1px solid #dfe8dc;
+}
+.app .toast {
+  border: 1px solid #d7e4d5;
+  border-radius: 11px;
+  box-shadow: 0 8px 32px #183d2a20;
+  font-size: 0.8125rem;
+}
+@media (max-width: 1280px) {
+  .app .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app .stat-card {
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 122px;
+    gap: 15px;
+  }
+  .app .workspace-hero {
+    padding: 23px;
+  }
+  .app .theme-selector {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .app .sidebar {
+    width: 228px;
+  }
+  .app .main-shell {
+    margin-left: 228px;
+  }
+  .app .brand {
+    padding-inline: 16px;
+  }
+  .app .topbar {
+    padding-inline: 22px;
+  }
+  .app .content {
+    padding: 22px;
+  }
+  .app .workspace-hero {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .app .workspace-hero-tools {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .app .workspace-campus-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .app .session-badge {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .app .sidebar {
+    width: 250px;
+  }
+  .app .main-shell {
+    margin-left: 0;
+  }
+  .app .topbar {
+    min-height: 76px;
+    padding: 13px 18px;
+    gap: 10px;
+  }
+  .app .topbar-tools {
+    gap: 7px;
+  }
+  .app .topbar h1 {
+    font-size: 1.125rem;
+  }
+  .app .content {
+    padding: 20px 18px;
+  }
+  .app .workspace-hero {
+    padding: 22px;
+  }
+  .app .workspace-context {
+    font-size: 0.75rem;
+  }
+  .app .stat-card {
+    padding: 17px;
+  }
+  .app input,
+  .app select,
+  .app textarea {
+    font-size: 1rem;
+  }
+  .app .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .app .topbar p {
+    font-size: 0.6875rem;
+  }
+  .app .content {
+    padding: 16px 12px;
+  }
+  .app .workspace-hero {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .app .workspace-hero h2 {
+    font-size: 1.25rem;
+  }
+  .app .workspace-date {
+    font-size: 0.6875rem;
+  }
+  .app .workspace-campus-actions {
+    width: 100%;
+  }
+  .app .workspace-campus-actions button {
+    flex: 1 1 auto;
+  }
+  .app .stats-grid {
+    gap: 10px;
+  }
+  .app .stat-card {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    min-height: 170px;
+  }
+  .app .stat-value {
+    font-size: 1.375rem;
+  }
+  .app .stat-value-text {
+    font-size: 0.9375rem;
+  }
+  .app .stat-label {
+    font-size: 0.75rem;
+  }
+  .app .panel-head {
+    padding: 15px;
+  }
+  .app .quick-grid {
+    gap: 10px;
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::before,
+  .app *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .dashboard-backdrop,
+  .workspace-hero-photo {
+    display: none;
+  }
+  .app .main-shell {
+    margin-left: 0;
+  }
+}

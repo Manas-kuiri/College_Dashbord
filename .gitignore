@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+private-uploads/
+*.sqlite*
+*.db
+*.log
+
+.college-auth-key
+backups/
+*.archive.gz
+*.rcbackup
+.college-backup-key
+*.partial

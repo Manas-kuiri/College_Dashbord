@@ -1,0 +1,261 @@
+import { collegeModules } from "./college";
+import type { Field, Module } from "./types";
+export const classes: string[] = []; // Actual semester batches come from the college catalogue.
+const f = (
+  key: string,
+  label: string,
+  type: Field["type"] = "text",
+  options?: string[],
+  required = true,
+) => ({ key, label, type, options, required });
+export const modules: Record<string, Module> = {
+  ...collegeModules,
+  enquiries: {
+    title: "Admission enquiries",
+    singular: "Enquiry",
+    description: "Keep every new admission conversation in one place.",
+    fields: [
+      f("name", "Student name"),
+      f("guardian", "Guardian name"),
+      f("phone", "Phone", "tel"),
+      f("className", "Interested semester batch", "select", classes),
+      f("status", "Status", "select", [
+        "New",
+        "Contacted",
+        "Admitted",
+        "Closed",
+      ]),
+      f("note", "Notes", "textarea", undefined, false),
+    ],
+    columns: ["name", "className", "phone", "status"],
+  },
+  fees: {
+    title: "Fee structure",
+    singular: "Fee structure",
+    description:
+      "Reference fee plans for each semester batch. Apply a plan to a student when you admit or edit them.",
+    fields: [
+      f("className", "Semester batch", "select", classes),
+      f("name", "Fee name"),
+      f("amount", "Amount (₹)", "number"),
+      f("frequency", "Frequency", "select", [
+        "Monthly",
+        "Quarterly",
+        "Annual",
+        "One-time",
+      ]),
+    ],
+    columns: ["className", "name", "amount", "frequency"],
+  },
+  expenses: {
+    title: "Expenses",
+    singular: "Expense",
+    description: "Record and track college spending.",
+    fields: [
+      f("name", "Expense title"),
+      f("category", "Category", "select", [
+        "Maintenance",
+        "Utilities",
+        "Supplies",
+        "Events",
+        "Other",
+      ]),
+      f("amount", "Amount (₹)", "number"),
+      f("date", "Date", "date"),
+      f("note", "Notes", "textarea", undefined, false),
+    ],
+    columns: ["name", "category", "amount", "date"],
+  },
+  subjects: {
+    title: "Subjects",
+    singular: "Subject",
+    description: "Manage the subjects taught at your college.",
+    fields: [f("name", "Subject name"), f("code", "Subject code")],
+    columns: ["name", "code"],
+  },
+  mapping: {
+    title: "Batch–subject map",
+    singular: "Batch subject",
+    description: "Assign subjects and teachers to semester batches.",
+    fields: [
+      f("className", "Semester batch", "select", classes),
+      f("subject", "Subject"),
+      f("teacher", "Teacher"),
+    ],
+    columns: ["className", "subject", "teacher"],
+  },
+  exams: {
+    title: "Exams",
+    singular: "Exam",
+    description: "Create assessments and set their maximum marks.",
+    fields: [
+      f("name", "Exam name"),
+      f("className", "Semester batch", "select", classes),
+      f("subject", "Subject"),
+      f("date", "Exam date", "date"),
+      { ...f("maxMarks", "Maximum marks", "number"), min: 1, max: 1000 },
+    ],
+    columns: ["name", "className", "subject", "date", "maxMarks"],
+  },
+  marks: {
+    title: "Marks entry",
+    singular: "Result",
+    description: "Record student marks against an exam.",
+    fields: [
+      f("studentId", "Student", "select", []),
+      f("examId", "Exam", "select", []),
+      f("marks", "Marks obtained", "number"),
+      f("remark", "Teacher remark", "textarea", undefined, false),
+    ],
+    columns: ["studentId", "examId", "marks", "remark"],
+  },
+  staff: {
+    title: "Staff management",
+    singular: "Staff member",
+    description: "Maintain your teaching and support staff directory.",
+    fields: [
+      f("name", "Full name"),
+      f("designation", "Designation"),
+      f("email", "Email", "email"),
+      f("phone", "Phone", "tel"),
+      f("salary", "Monthly salary (₹)", "number"),
+      f("status", "Status", "select", ["Active", "On leave", "Inactive"]),
+    ],
+    columns: ["name", "designation", "phone", "salary", "status"],
+  },
+  salaries: {
+    title: "Salary management",
+    singular: "Salary payment",
+    description:
+      "Record salary payments. Paid salaries are included in financial reports.",
+    fields: [
+      f("staffId", "Staff member", "select", []),
+      f("month", "Salary month (YYYY-MM)"),
+      f("amount", "Amount (₹)", "number"),
+      f("date", "Payment date", "date"),
+      f("method", "Payment method", "select", ["Bank transfer", "Cash", "UPI"]),
+    ],
+    columns: ["staffId", "month", "amount", "date", "method"],
+  },
+  notices: {
+    title: "Notices",
+    singular: "Notice",
+    description: "Share announcements with your college community.",
+    fields: [
+      f("title", "Notice title"),
+      f("body", "Message", "textarea"),
+      f("audience", "Audience", "select", ["All", "Students", "Staff"]),
+      f("date", "Publish date", "date"),
+    ],
+    columns: ["title", "audience", "date"],
+  },
+};
+export const adminNavigation = [
+  { label: "MAIN", items: [["dashboard", "Dashboard", "LayoutDashboard"]] },
+  {
+    label: "STUDENTS",
+    items: [
+      ["enquiries", "Admission enquiry", "ClipboardList"],
+      ["students", "All students", "Users"],
+      ["admission", "New admission", "UserPlus"],
+      ["archive", "Student archive", "Archive"],
+      ["promotion", "Semester progression", "GraduationCap"],
+      ["session", "Session report", "FileChartColumn"],
+    ],
+  },
+  {
+    label: "FEES",
+    items: [
+      ["fees", "Fee structure", "ListChecks"],
+      ["payments", "Fee collection", "Wallet"],
+      ["collect", "Quick fee collect", "Zap"],
+      ["reminders", "WhatsApp reminder", "MessageCircle"],
+      ["deletions", "Fee deletion log", "Trash2"],
+    ],
+  },
+  {
+    label: "ACADEMICS",
+    items: [
+      ["attendance", "Attendance", "CalendarCheck"],
+      ["attendance-report", "Attendance report", "ChartNoAxesCombined"],
+      ["exams", "Exams", "FileText"],
+      ["marks", "Marks entry", "PencilLine"],
+      ["results", "Semester result", "ChartColumn"],
+      ["subjects", "Subjects", "BookOpen"],
+      ["mapping", "Batch–subject map", "Link"],
+      ["schedule", "Exam schedule", "CalendarDays"],
+    ],
+  },
+  {
+    label: "FINANCE",
+    items: [
+      ["expenses", "Expenses", "Receipt"],
+      ["reports", "Reports", "ChartColumn"],
+      ["income", "Income vs expense", "Scale"],
+    ],
+  },
+  {
+    label: "STAFF / PAYROLL",
+    items: [
+      ["staff", "Staff management", "Contact"],
+      ["salaries", "Salary management", "BadgeIndianRupee"],
+      ["salary-report", "Salary report", "ChartNoAxesCombined"],
+    ],
+  },
+  { label: "COMMUNICATION", items: [["notices", "Notices", "Bell"]] },
+  {
+    label: "ADMIN",
+    items: [
+      ["admin-settings", "Admin settings", "SlidersHorizontal"],
+      ["settings", "Settings", "Settings"],
+    ],
+  },
+  { label: "ACCOUNT", items: [["password", "Change password", "KeyRound"]] },
+];
+export const studentNavigation = [
+  {
+    label: "MY COLLEGE",
+    items: [
+      ["dashboard", "My dashboard", "LayoutDashboard"],
+      ["profile", "My profile", "UserRound"],
+      ["payments", "My fees", "Wallet"],
+      ["attendance-report", "My attendance", "CalendarCheck"],
+      ["results", "My results", "ChartColumn"],
+      ["schedule", "Exam schedule", "CalendarDays"],
+      ["notices", "College notices", "Bell"],
+    ],
+  },
+  { label: "ACCOUNT", items: [["password", "Change password", "KeyRound"]] },
+];
+export const titles: Record<string, string> = {
+  "my-staff-attendance": "My attendance",
+  "staff-attendance-report": "Staff attendance report",
+  calendar: "College calendar",
+  "account-entry": "Staff registration",
+  dashboard: "Dashboard",
+  students: "All students",
+  admission: "New admission",
+  archive: "Student archive",
+  promotion: "Semester progression",
+  session: "Session report",
+  payments: "Fee collection",
+  collect: "Quick fee collect",
+  reminders: "Fee reminders",
+  deletions: "Fee deletion log",
+  attendance: "Attendance",
+  "attendance-report": "Attendance report",
+  results: "Semester results",
+  schedule: "Exam schedule",
+  reports: "Reports",
+  income: "Income vs expense",
+  "salary-report": "Salary report",
+  "admin-settings": "Admin settings",
+  settings: "Settings",
+  password: "Change password",
+  profile: "My profile",
+  services: "Applications & approvals",
+  coursework: "Coursework & submissions",
+  library: "Library circulation",
+  allocations: "Campus allocations",
+  ...Object.fromEntries(Object.entries(modules).map(([k, v]) => [k, v.title])),
+};

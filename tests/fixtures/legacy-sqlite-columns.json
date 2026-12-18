@@ -1,0 +1,128 @@
+{
+  "users": [
+    "id",
+    "name",
+    "email",
+    "password_hash",
+    "role",
+    "student_id",
+    "created_at",
+    "status",
+    "department_id",
+    "assigned_classes",
+    "assigned_subjects",
+    "phone",
+    "admission_request",
+    "review_note",
+    "reviewed_by",
+    "reviewed_at",
+    "login_id"
+  ],
+  "students": [
+    "id",
+    "name",
+    "class_name",
+    "roll",
+    "guardian",
+    "phone",
+    "email",
+    "total_fee",
+    "status",
+    "created_at",
+    "profile"
+  ],
+  "payments": [
+    "id",
+    "student_id",
+    "amount",
+    "method",
+    "date",
+    "note",
+    "voided",
+    "void_reason",
+    "created_by"
+  ],
+  "records": ["id", "kind", "data", "created_at", "updated_at"],
+  "attendance": ["id", "student_id", "date", "status"],
+  "departments": [
+    "id",
+    "name",
+    "code",
+    "type",
+    "classes",
+    "subjects",
+    "active",
+    "created_at"
+  ],
+  "account_audit": [
+    "id",
+    "actor_id",
+    "target_id",
+    "action",
+    "details",
+    "created_at"
+  ],
+  "service_requests": [
+    "id",
+    "owner_id",
+    "type",
+    "title",
+    "details",
+    "reference_id",
+    "from_date",
+    "to_date",
+    "status",
+    "response",
+    "reviewed_by",
+    "created_at",
+    "updated_at"
+  ],
+  "submissions": [
+    "id",
+    "assignment_id",
+    "student_id",
+    "answer",
+    "link",
+    "score",
+    "feedback",
+    "graded_by",
+    "submitted_at"
+  ],
+  "book_loans": [
+    "id",
+    "book_id",
+    "borrower_id",
+    "issued_at",
+    "due_date",
+    "returned_at",
+    "issued_by"
+  ],
+  "allocations": [
+    "id",
+    "kind",
+    "resource_id",
+    "student_id",
+    "start_date",
+    "released_at",
+    "created_by"
+  ],
+  "college_audit": [
+    "id",
+    "actor_id",
+    "target_id",
+    "action",
+    "details",
+    "created_at"
+  ],
+  "student_files": [
+    "id",
+    "student_id",
+    "uploaded_by",
+    "kind",
+    "filename",
+    "mime_type",
+    "size",
+    "object_key",
+    "created_at"
+  ]
+}

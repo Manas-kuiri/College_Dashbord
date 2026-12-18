@@ -1,0 +1,29 @@
+.college-logo {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.dashboard-college-logo {
+  padding: 4px;
+  background: white;
+  border-radius: 12px;
+}
+.campus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #173d36;
+}
+.campus-backdrop-image,
+.campus-backdrop-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.campus-backdrop-image {
+  object-fit: cover;
+  transform: scale(1.06);
+}
