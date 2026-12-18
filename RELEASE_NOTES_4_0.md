@@ -27,7 +27,7 @@ This release extends the Atlas project with 14 role-scoped workspaces. Run `npm 
 - Office and Principal can submit complete staff registrations. Principal approves joining and alone removes ordinary staff portal access.
 - Teacher and HOD academic operations enforce their department, batch and subject scope on the server.
 - Students cannot read staff attendance or payroll. Principal attendance remains private to its owner; current/former protected Principal records are excluded from other accounts' HR views.
-- Existing password change, authenticator, recovery, encrypted backup and audit mechanisms remain in force. New temporary credentials are random 16-character passwords and require a change on first login.
+- Existing password change, encrypted backup and audit mechanisms remain in force. Login uses the account email/ID and password only. New temporary credentials are random 16-character passwords and require a change on first login.
 
 ## Design and organization
 
