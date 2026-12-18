@@ -406,16 +406,13 @@ export function SettingsView({
 export function PasswordView({
   notify,
   onChanged,
-  mfaEnabled = false,
 }: {
   notify: (s: string) => void;
   onChanged?: () => void;
-  mfaEnabled?: boolean;
 }) {
   const [currentPassword, setCurrent] = useState(""),
     [newPassword, setNew] = useState(""),
     [confirm, setConfirm] = useState(""),
-    [code, setCode] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent) {
@@ -429,13 +426,11 @@ export function PasswordView({
         action: "password",
         currentPassword,
         newPassword,
-        code,
       });
       setCurrent("");
       setNew("");
       setConfirm("");
       notify("Password changed. Other sessions have been signed out.");
-      setCode("");
       onChanged?.();
     } catch (e: any) {
       setError(e.message);
@@ -480,16 +475,6 @@ export function PasswordView({
           value={confirm}
           onChange={setConfirm}
         />
-        {mfaEnabled && (
-          <FieldInput
-            field={{
-              key: "securityCode",
-              label: "Authenticator or recovery code",
-            }}
-            value={code}
-            onChange={setCode}
-          />
-        )}
         {error && (
           <p className="error" role="alert">
             {error}
