@@ -27,7 +27,7 @@ New `RC-EMP-…` references identify staff registrations. Office cannot approve 
 - Principal, legacy Super Administrator and former Principal accounts with private attendance cannot be reset, reassigned or suspended by another portal administrator. Password recovery remains an owner-terminal operation. Portal staff entry cannot create a second Principal.
 - New/reset passwords require **12–128 characters**. Office admissions generate a **random 16-character temporary password**, with a capital first letter and no name/DOB-derived portion. Temporary passwords expire after **7 days** and must be changed before college data is accessible.
 - Existing users keep their current credentials for the upgrade sign-in, then choose a new password. New hashes use versioned PBKDF2-SHA256 with 600,000 iterations; legacy hashes remain verifiable and upgrade at successful sign-in.
-- **Principal, Super Administrator and Accountant** must enroll a time-based authenticator. Other roles can opt in under **ACCOUNT → Change password**. Eight one-use recovery codes are shown once. TOTP codes cannot be replayed; wait for the next code if you just used one.
+- All roles use password-only sign-in. Password verification remains protected by account throttling, approval checks, secure session cookies and server-side role/department authorization.
 - Retrying the same payment request returns its original receipt. UPI, bank and card entries require a unique transaction reference. Voids retain the actor, time, reason and audit event. The original fee collection screen records payments already received. Version 4.0 adds a separate optional online gateway with signed confirmations, refunds and reconciliation.
 - Once marks exist, an exam's semester, subject and maximum marks are locked. Marks changes are audited. Historical reports use the recorded semester; missing legacy metadata is labelled for review rather than assigned to the student's current semester.
 - `db:backup` creates encrypted archives including private documents and audit records. `db:restore` only accepts a new, empty database and verifies collection counts. Scheduling and a real restore drill must be configured by the server owner.
@@ -36,7 +36,7 @@ New `RC-EMP-…` references identify staff registrations. Office cannot approve 
 
 1. Stop the old server and take a verified Atlas/database backup before changing the installation.
 2. Extract the new ZIP into a **fresh folder**. Copy your existing `.env` beside `package.json`; keep the same `MONGODB_DB`.
-3. If upgrading from 3.4 or later, also preserve `.college-auth-key` and `.college-backup-key`, or the equivalent private key environment variables/files. **Do not create replacement keys for existing encrypted data.**
+3. If upgrading from 3.4 or later, preserve `.college-backup-key` (or the equivalent private environment variable/file) for existing encrypted backups. **Do not create a replacement key for existing backups.**
 4. From the new project folder run:
 
 ```powershell
@@ -45,7 +45,7 @@ npm run db:setup
 npm run dev
 ```
 
-Setup adds workflow, staff profile/file collections, indexes and missing office choices, records a current enrollment snapshot, and applies pending security migrations without deleting college records or replacing stored passwords. The first security upgrade revokes existing sessions and requires existing users to choose a new password at their next login. Repeating setup does not reset a completed password change. Principal/admin/accounts users then complete authenticator enrollment. Save recovery codes privately before continuing.
+Setup adds workflow, staff profile/file collections, indexes and missing office choices, records a current enrollment snapshot, and applies pending security migrations without deleting college records or replacing stored passwords. The first security upgrade revokes existing sessions and requires existing users to choose a new password at their next login. Repeating setup does not reset a completed password change. The update removes authenticator enforcement and clears any legacy MFA enrollment fields; existing passwords and college records are retained.
 
 For a first upgrade from 3.3 or earlier, setup creates the two private key files. Back them up separately immediately. The portal refuses startup until security and v4 workspace setup have completed. **Do not run `setup:principal` again for an existing college.** Open the URL printed by the server, normally **http://localhost:5173**.
 
@@ -131,7 +131,7 @@ The first command creates collections, schema validators, indexes, departments, 
 
 The Principal command asks for a name, login email and password in the terminal. Password input is hidden. It refuses to replace an existing Principal or legacy Super Administrator. There is no shared/default login or web-based first-admin setup.
 
-Open **http://localhost:5173**. Choose **Principal** and enter your chosen email/password (12–128 characters). Complete authenticator enrollment and save the recovery codes. Use the exact hostname configured in `APP_ORIGIN`.
+Open **http://localhost:5173**. Choose **Principal** and enter your chosen email/password (12–128 characters). Use the exact hostname configured in `APP_ORIGIN`.
 
 If you already have college data, use the migration instructions below **before** `db:setup`; the importer deliberately requires an empty destination.
 
@@ -149,9 +149,7 @@ npm run reset:admin
 
 Choose the account number from the list of existing approved administrators. The list shows each account's login email and role. Enter a new 12–128 character password twice; hidden input is normal. Sign in using the displayed email, selected role and new password. `setup:principal` does not reset an existing account.
 
-Recovery requires working database access using `.env`. It changes the selected administrator's password, clears temporary-password restrictions, revokes that account's sessions and records an audit event in one transaction. Existing authenticator enrollment stays enabled. It does not change login emails, roles, approval status or college records. Only a salted password hash is stored. There is no public password-recovery endpoint. Existing login rate limits still apply (up to 15 minutes).
-
-If the authenticator and all recovery codes are lost, the trusted server owner can verify the account holder and run `npm run reset:mfa`. This revokes sessions and removes that account's authenticator enrollment; required roles must enroll again on sign-in. Password recovery and MFA recovery are separate operations. Principal account recovery is never delegated to another portal administrator.
+Recovery requires working database access using `.env`. It changes the selected administrator's password, clears temporary-password restrictions, revokes that account's sessions and records an audit event in one transaction. It does not change login emails, roles, approval status or college records. Only a salted password hash is stored. There is no public password-recovery endpoint. Existing login rate limits still apply (up to 15 minutes). Principal account recovery is never delegated to another portal administrator.
 
 ### Daily workflow
 
@@ -213,7 +211,7 @@ Removal archives the student as `Left college`, suspends portal access, revokes 
 | `scripts/`                                                                                                                                                                                                    | Database setup, private Principal provisioning and offline migration      |
 | `tests/`                                                                                                                                                                                                      | UI regressions, API logic tests and real MongoDB integration suite        |
 
-The included frontend and API are upgraded together. Payment submissions now require `requestId`; electronic payments also require `reference`. Update any separately maintained client to send these fields. Public account DTOs expose security status but never password hashes, authenticator secrets or recovery-code hashes. MongoDB stores nested profiles, record data and assignment arrays as native BSON objects/arrays. The repository encodes selected fields into the existing service DTO format; SQL is not used by the running app.
+The included frontend and API are upgraded together. Payment submissions now require `requestId`; electronic payments also require `reference`. Update any separately maintained client to send these fields. Public account DTOs expose account status but never password hashes. MongoDB stores nested profiles, record data and assignment arrays as native BSON objects/arrays. The repository encodes selected fields into the existing service DTO format; SQL is not used by the running app.
 
 Staff registration uses `lib/staff-registration.ts` for shared form metadata/types; `server/staff-registration.ts`, `staff-validation.ts`, `staff-access.ts` and `staff-files.ts` separate workflow, validation, permissions and private uploads. `/api/staff` and `/api/staff-files` are authenticated endpoints. Shared attachment UI lives in `features/files/`.
 
@@ -303,8 +301,8 @@ npm run test:backup
 npm test
 ```
 
-- `test:ui`: **188 React workflow checks**, including complete staff registration, approval/removal permissions, failed-save recovery, retry-safe payments, authenticator enrollment, mandatory security screens, historical semester reports and the existing login/admission/attendance/calendar flows.
-- `test:logic`: **394 API/service checks** using an explicit in-memory MongoDB test double, covering ownership, department restrictions, Principal privacy, payment retries/rollback, exams, password/MFA enforcement, recovery and legacy SQLite import. This does not verify the MongoDB storage engine.
+- `test:ui`: React workflow checks for staff registration, approval/removal permissions, payment retries, password-only login, historical semester reports and the existing admissions/attendance/calendar flows.
+- `test:logic`: API/service checks using an explicit in-memory MongoDB test double, covering ownership, department restrictions, Principal privacy, payment retries/rollback, exams, password changes and legacy SQLite import. This does not verify the MongoDB storage engine.
 - `test:backup`: **7 checks** for authenticated encryption, tamper/wrong-key detection, output overwrite protection, forbidden restore destinations and incomplete-restore startup protection. These tests do not run `mongodump` or `mongorestore`.
 - `npm test`: the same API workflows against an isolated real MongoDB 7 replica set. It may download a development test binary. It overrides Atlas configuration and does not use live college data.
 
