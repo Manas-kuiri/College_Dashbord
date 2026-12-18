@@ -447,6 +447,10 @@ export async function verifyHardening(
       (await api("/api/school", passwordOnly.cookie)).status === 200,
     "Principal can sign in and access college data using only the existing password",
   );
+  check(
+    (await api("/api/security", passwordOnly.cookie)).status === 404,
+    "The former second-factor enrollment API is no longer registered",
+  );
   const changedPassword = requireOK(
     await api("/api/auth", passwordOnly.cookie, {
       action: "password",
