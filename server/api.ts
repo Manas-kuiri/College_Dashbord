@@ -1,7 +1,6 @@
 import { database, transaction } from "@/db";
 import { ApiError, failure } from "./security";
 import * as auth from "./routes/auth";
-import * as security from "./routes/security";
 import * as staff from "./routes/staff";
 import * as staffFiles from "./routes/staff-files";
 import * as accounts from "./routes/accounts";
@@ -23,7 +22,6 @@ const routes: Record<string, Partial<Record<string, Handler>>> = {
   "/api/gateway-webhook": gatewayWebhook,
   "/api/public-campus": publicCampus,
   "/api/auth": auth,
-  "/api/security": security,
   "/api/staff": staff,
   "/api/staff-files": staffFiles,
   "/api/accounts": accounts,
@@ -90,7 +88,7 @@ export async function dispatchRequest(request: Request): Promise<Response> {
         mutating &&
         response.status >= 400 &&
         !(
-          ["/api/auth", "/api/security"].includes(path) &&
+          ["/api/auth"].includes(path) &&
           response.status === 401
         )
       )

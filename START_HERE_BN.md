@@ -8,7 +8,7 @@
 
 1. পুরোনো server-এ `Ctrl+C` দাও। আগে Atlas/database-এর একটি যাচাই করা backup রাখো।
 2. নতুন ZIP আলাদা folder-এ extract করো। পুরোনো `.env` নতুন `package.json`-এর পাশে copy করো। **একই Atlas database name রাখবে।**
-3. আগে 3.4 বা পরের সংস্করণ ব্যবহার করলে `.college-auth-key` ও `.college-backup-key`-ও আগের জায়গা থেকে copy করো। Private environment variable দিয়ে key দেওয়া থাকলে সেই একই value রাখবে। **পুরোনো encrypted data-এর জন্য নতুন key বানাবে না।**
+3. আগে 3.4 বা পরের সংস্করণ ব্যবহার করলে encrypted backup restore করার জন্য আগের `.college-backup-key` copy করো। Private environment variable দিয়ে backup key দেওয়া থাকলে একই value রাখবে। **পুরোনো encrypted backup-এর জন্য নতুন key বানাবে না।**
 4. নতুন folder-এর terminal-এ চালাও:
 
 ```powershell
@@ -19,7 +19,7 @@ npm run dev
 
 তারপর **http://localhost:5173** খোলো। `.env`-এ অন্য port/origin থাকলে terminal-এ দেখানো URL ব্যবহার করো। **আগের college-এর জন্য `setup:principal` আবার চালাবে না।**
 
-এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, বর্তমান enrollment snapshot, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না; security setup-এর প্রথমবার পুরোনো sessions বন্ধ হবে। সবাই আগের email/ID ও password দিয়ে ঢুকে **নতুন ১২–১২৮ অক্ষরের password** বেছে নেবে। এরপর Principal, Super Administrator ও Accountant authenticator সেটআপ করবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
+এই update-এ `db:setup` প্রয়োজন: নতুন workflow collection/index, staff profile/document collections এবং missing office choices তৈরি করবে। পুরোনো college records বা password মুছবে না। আগের authenticator enrollment ও recovery-code data নিষ্ক্রিয় করে পরিষ্কার করবে, পুরোনো sessions বন্ধ করবে এবং প্রত্যেক existing user-কে login-এর পরে **নতুন ১২–১২৮ অক্ষরের password** বেছে নিতে বলবে। সব role শুধু email/ID ও password দিয়ে login করবে। Setup আবার চালালে ইতিমধ্যে বদলানো password আবার বদলাতে হবে না।
 
 3.3 বা তার আগের সংস্করণ থেকে প্রথম upgrade-এ setup দুটি private key file তৈরি করবে। এগুলো আলাদা নিরাপদ জায়গায় রেখে দাও। File ও password কারও সঙ্গে chat/email-এ share করার দরকার নেই।
 
@@ -44,7 +44,7 @@ Staff নিজের **My profile**-এ নিজের form দেখতে �
 - Payment void করলে কে, কখন ও কেন করেছেন—তা receipt/report এবং audit-এ থাকবে।
 - Student semester বদলালেও পুরোনো attendance ও result আগের semester-এই থাকবে। পুরোনো record-এ semester না থাকলে তা স্পষ্টভাবে দেখাবে।
 - নতুন student-এর জন্য **১৬ অক্ষরের random temporary password** হবে; প্রথম অক্ষর capital। Name/DOB দিয়ে password বানানো হবে না। Password ৭ দিন পরে expire করবে এবং প্রথম login-এ বদলাতেই হবে।
-- Authenticator, একবার ব্যবহারযোগ্য recovery code এবং encrypted backup/restore command যোগ হয়েছে।
+- Encrypted backup/restore command যোগ হয়েছে; login-এ শুধু account email/ID ও password লাগে।
 
 ## নতুন installation হলে
 
@@ -72,7 +72,6 @@ MONGODB_DB=raghunathpur_college
 PORT=5173
 APP_ORIGIN=http://localhost:5173
 TRUST_PROXY=0
-REQUIRE_MFA_ROLES=principal,admin,accountant
 ```
 
 `YOUR_...`-এর জায়গায় আসল Atlas তথ্য বসাও। Password-এ `@`, `#`, `%`, `/` ইত্যাদি থাকলে URI-এর password অংশ percent-encode করবে। Database URI React code-এ রাখবে না।
@@ -85,25 +84,15 @@ npm run setup:principal
 npm run dev
 ```
 
-Terminal-এ Principal-এর নাম, email এবং ১২–১২৮ অক্ষরের password দেবে। Password লেখার সময় দেখা না যাওয়াই স্বাভাবিক। Browser-এ **Principal** role বেছে নিজের email/password দিয়ে ঢোকো এবং authenticator সেটআপ করো। কোনো default password বা public signup নেই।
+Terminal-এ Principal-এর নাম, email এবং ১২–১২৮ অক্ষরের password দেবে। Password লেখার সময় দেখা না যাওয়াই স্বাভাবিক। Browser-এ **Principal** role বেছে নিজের email/password দিয়ে ঢোকো। কোনো default password বা public signup নেই।
 
 **পুরোনো D1/SQLite data থাকলে:** আগে README-এর **Existing version 2.4 data** অনুসরণ করো। Import-এর আগে destination database খালি থাকা দরকার। Import সফল হলে `npm run db:setup` করবে, তারপর portal চালাবে।
 
-## Authenticator ব্যবহার
+## Password ও login
 
-Principal, legacy Super Administrator ও Accountant-এর জন্য এটি বাধ্যতামূলক। অন্য role চাইলে **ACCOUNT → Change password** পেজ থেকে চালু করতে পারে।
+সব role-ই শুধু account email/ID এবং password দিয়ে login করবে। Authenticator code, recovery code বা দ্বিতীয় verification step আর প্রয়োজন নেই। পুরোনো database থেকে upgrade করলে `npm run db:setup` আগের authenticator enrollment ও recovery-code data পরিষ্কার করবে; account-এর password, role ও college records থাকবে।
 
-1. Portal-এর security screen-এ নিজের current password দাও।
-2. নিজের authenticator app-এ **Enter setup key / Manual entry** বেছে portal-এ দেখানো key বসাও। Account type হবে **Time based**।
-3. App-এর বর্তমান ছয় সংখ্যার code portal-এ দাও। Setup key ১০ মিনিট পরে expire করে।
-4. আটটি recovery code download/সংরক্ষণ করো। **I have saved my recovery codes securely** নির্বাচন করে Continue চাপো।
-5. পরের login-এ password-এর সঙ্গে বর্তমান authenticator code দেবে। Phone না থাকলে একটি অব্যবহৃত recovery code ব্যবহার করা যাবে; একটি code একবারই কাজ করবে।
-
-একই authenticator code দ্বিতীয়বার গ্রহণ হবে না। Login-এর পরপর password বদলালে পরের code আসা পর্যন্ত অপেক্ষা করো। Phone/server-এর ঘড়ি সঠিক রাখো।
-
-## Password বা authenticator হারালে
-
-Password মনে থাকলে **ACCOUNT → Change password**। Authenticator চালু থাকলে একটি নতুন code-ও লাগবে।
+সাধারণ account password বদলাতে **ACCOUNT → Change password** খোলো। Current password দাও, নতুন ১২–১২৮ অক্ষরের password দুবার লিখে **Update password** চাপো।
 
 Principal/Super Administrator-এর password বা login email ভুলে গেলে server owner নিজের terminal-এ চালাবে:
 
@@ -111,15 +100,7 @@ Principal/Super Administrator-এর password বা login email ভুলে �
 npm run reset:admin
 ```
 
-Account বেছে নতুন ১২–১২৮ অক্ষরের password দুবার দেবে। Login email, role ও college data বদলাবে না; পুরোনো sessions বন্ধ হবে। **Authenticator চালু থাকলে সেটি থাকবে।**
-
-Authenticator এবং সব recovery code হারালে server owner account holder-এর পরিচয় যাচাই করে চালাবে:
-
-```powershell
-npm run reset:mfa
-```
-
-এতে নির্বাচিত account-এর authenticator reset ও sessions বন্ধ হবে। Password বদলাবে না। Required role পরের login-এ আবার authenticator সেটআপ করবে। Reset command-এর জন্য Atlas connection কাজ করতে হবে।
+Account বেছে নতুন ১২–১২৮ অক্ষরের password দুবার দেবে। Login email, role ও college data বদলাবে না; পুরোনো sessions বন্ধ হবে। Reset command-এর জন্য Atlas connection কাজ করতে হবে।
 
 ## কলেজের দৈনন্দিন কাজ
 
@@ -152,7 +133,7 @@ Calendar-এ real month grid, date selection, Today ও holiday/event filters �
 npm run db:backup -- "D:\CollegeBackups"
 ```
 
-তৈরি হওয়া `.rcbackup` file encrypted। `.college-backup-key` ছাড়া এটি restore হবে না। MFA চালানোর জন্য `.college-auth-key`-ও প্রয়োজন। Key files backup archive-এর বাইরে আলাদাভাবে সুরক্ষিত রাখবে।
+তৈরি হওয়া `.rcbackup` file encrypted। `.college-backup-key` ছাড়া এটি restore হবে না। Key file backup archive-এর বাইরে আলাদাভাবে সুরক্ষিত রাখবে।
 
 Test restore-এর উদাহরণ—নিজের আসল backup filename দেবে:
 
@@ -183,7 +164,7 @@ npm start
 | শুধু `Restarting server/index.ts`     | `Ctrl+C` দিয়ে `node --import tsx server/index.ts` চালাও; নিচের আসল startup error দেখো।     |
 | Security setup required               | একই `.env` ও আগের key files রেখে `npm run db:setup` চালাও।                                 |
 | Temporary password expired            | Principal-এর মাধ্যমে authorized password reset করাও।                                       |
-| Authenticator key unavailable         | আগের `.college-auth-key`/private key ফিরিয়ে দাও; existing MFA থাকলে নতুন key বানাবে না।    |
+| Account login সমস্যা হলে              | email/ID, password, account approval এবং temporary-password expiry যাচাই করো।               |
 | Backup tool পাওয়া যাচ্ছে না           | MongoDB Database Tools install/PATH ঠিক করো অথবা `.env`-এ executable path দাও।             |
 
 Atlas শুধু database রাখে; website-এর জন্য Node.js hosting লাগবে। Production-এ HTTPS, private environment variables, persistent key storage এবং আলাদা backup location ব্যবহার করো। Folder structure, permissions ও migration-এর বিস্তারিত README-তে আছে।

@@ -19,7 +19,6 @@
     "test:ui": "node --import tsx tests/access-ui.mjs && node --import tsx tests/college-ui.mjs && node --import tsx tests/admission-ui.mjs && node --import tsx tests/account-entry-ui.mjs && node --import tsx tests/campus-ui.mjs && node --import tsx tests/login-ui.mjs && node --import tsx tests/staff-attendance-ui.mjs && node --import tsx tests/hardening-ui.mjs",
     "test:logic": "node --import tsx tests/atlas-integration.ts --mock",
     "format": "prettier --write .",
-    "reset:mfa": "node --import tsx scripts/reset-mfa.ts",
     "db:backup": "node --import tsx scripts/db-backup.ts",
     "db:restore": "node --import tsx scripts/db-restore.ts",
     "test:backup": "node --import tsx tests/backup-safety.mts",
