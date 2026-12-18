@@ -5,7 +5,7 @@
 ## আগে থেকে project চালু থাকলে
 
 1. পুরোনো server বন্ধ করো: terminal-এ `Ctrl+C`।
-2. আগের database-এর encrypted backup নাও। `.env`, `.college-auth-key` ও `.college-backup-key` আলাদা নিরাপদ জায়গায় রাখো। পুরোনো key বদলাবে না।
+2. আগের database-এর encrypted backup নাও। `.env` ও `.college-backup-key` আলাদা নিরাপদ জায়গায় রাখো। পুরোনো key বদলাবে না।
 3. নতুন ZIP extract করে ভিতরের `raghunathpur-college` folder খোলো—এই folder-এই `package.json` থাকতে হবে। পুরোনো `node_modules` বা `dist` copy করবে না।
 4. আগের `.env` ও key files নতুন folder-এ রাখো। আগের `MONGODB_URI` এবং `MONGODB_DB` ব্যবহার করবে। নিজের আসল credentials কাউকে পাঠাবে না।
 5. এই folder-এর terminal-এ চালাও:
