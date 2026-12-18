@@ -97,7 +97,7 @@ export async function verifyHardening(
     });
   });
   const actor = actors.b.cookie;
-  const login = (who: string, code?: string) =>
+  const login = (who: string) =>
     api("/api/auth", "", {
       action: "login",
       role:
@@ -108,7 +108,6 @@ export async function verifyHardening(
             : "principal",
       email: actors[who].email,
       password,
-      ...(code ? { code } : {}),
     });
 
   requireOK(
