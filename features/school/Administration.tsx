@@ -406,16 +406,15 @@ export function SettingsView({
 export function PasswordView({
   notify,
   onChanged,
-  mfaEnabled = false,
+  firstLogin = false,
 }: {
   notify: (s: string) => void;
   onChanged?: () => void;
-  mfaEnabled?: boolean;
+  firstLogin?: boolean;
 }) {
   const [currentPassword, setCurrent] = useState(""),
     [newPassword, setNew] = useState(""),
     [confirm, setConfirm] = useState(""),
-    [code, setCode] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent) {
@@ -429,13 +428,11 @@ export function PasswordView({
         action: "password",
         currentPassword,
         newPassword,
-        code,
       });
       setCurrent("");
       setNew("");
       setConfirm("");
       notify("Password changed. Other sessions have been signed out.");
-      setCode("");
       onChanged?.();
     } catch (e: any) {
       setError(e.message);
@@ -445,16 +442,17 @@ export function PasswordView({
   }
   return (
     <section className="panel padded narrow-panel">
-      <h2>Update your password</h2>
+      <h2>{firstLogin ? "Choose your password" : "Update your password"}</h2>
       <p className="muted">
-        Use 12–128 characters and choose a password you have not used elsewhere.
-        Your other sessions will be signed out.
+        {firstLogin
+          ? "Your temporary password has got you started. Enter it below, then choose a personal password with 12–128 characters."
+          : "Use 12–128 characters and choose a password you have not used elsewhere. Your other sessions will be signed out."}
       </p>
       <form onSubmit={submit}>
         <FieldInput
           field={{
             key: "currentPassword",
-            label: "Current password",
+            label: firstLogin ? "Temporary password" : "Current password",
             type: "password",
           }}
           value={currentPassword}
@@ -463,7 +461,7 @@ export function PasswordView({
         <FieldInput
           field={{
             key: "newPassword",
-            label: "New password",
+            label: firstLogin ? "Your new password" : "New password",
             type: "password",
             minLength: 12,
           }}
@@ -473,23 +471,15 @@ export function PasswordView({
         <FieldInput
           field={{
             key: "confirm",
-            label: "Confirm new password",
+            label: firstLogin
+              ? "Confirm your new password"
+              : "Confirm new password",
             type: "password",
             minLength: 12,
           }}
           value={confirm}
           onChange={setConfirm}
         />
-        {mfaEnabled && (
-          <FieldInput
-            field={{
-              key: "securityCode",
-              label: "Authenticator or recovery code",
-            }}
-            value={code}
-            onChange={setCode}
-          />
-        )}
         {error && (
           <p className="error" role="alert">
             {error}
@@ -497,7 +487,13 @@ export function PasswordView({
         )}
         <div className="form-actions">
           <button className="btn primary" disabled={busy}>
-            {busy ? "Updating…" : "Update password"}
+            {busy
+              ? firstLogin
+                ? "Saving…"
+                : "Updating…"
+              : firstLogin
+                ? "Set password and continue"
+                : "Update password"}
           </button>
         </div>
       </form>

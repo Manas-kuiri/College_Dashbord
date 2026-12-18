@@ -120,7 +120,7 @@ async function main() {
   await createCollegeBackup(file);
   console.log("Encrypted backup created: " + file);
   console.log(
-    "Preserve the backup key and authenticator key separately. Test a restore into a new database before relying on this backup.",
+    "Preserve the backup key separately. Test a restore into a new database before relying on this backup.",
   );
 }
 if (

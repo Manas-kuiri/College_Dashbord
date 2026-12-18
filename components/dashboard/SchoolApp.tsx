@@ -40,7 +40,6 @@ import { campusPhotos } from "@/lib/branding";
 import { WorkspaceHero } from "./WorkspaceHero";
 import { Loading, Modal, Panel } from "@/components/ui/Primitives";
 import { Login } from "@/features/auth/Login";
-import { AuthenticatorSettings } from "@/features/auth/AuthenticatorSettings";
 import { Overview } from "./Overview";
 import { RecordManager } from "@/features/school/RecordManager";
 import { StudentForm, Students, Promotion } from "@/features/school/Students";
@@ -87,9 +86,7 @@ export function SchoolApp() {
       setUser(auth.user);
       setLoginEnabled(auth.loginEnabled !== false);
       if (
-        auth.user &&
-        !auth.user.mustChangePassword &&
-        !auth.user.mfaSetupRequired
+        auth.user && !auth.user.mustChangePassword
       )
         setData(await api("/api/school"));
       else setData(null);
@@ -131,8 +128,7 @@ export function SchoolApp() {
   useEffect(() => {
     if (
       user?.role !== "student" ||
-      user.mustChangePassword ||
-      user.mfaSetupRequired
+      user.mustChangePassword
     )
       return;
     let active = true,
@@ -156,7 +152,7 @@ export function SchoolApp() {
       window.clearInterval(interval);
       window.removeEventListener("focus", refresh);
     };
-  }, [user?.id, user?.role, user?.mustChangePassword, user?.mfaSetupRequired]);
+  }, [user?.id, user?.role, user?.mustChangePassword]);
   function navigate(p: string) {
     if (!user || !rolePages[user.role].includes(p)) return;
     setPage(p);
@@ -241,25 +237,17 @@ export function SchoolApp() {
         }}
       />
     );
-  if (user.mustChangePassword || user.mfaSetupRequired)
+  if (user.mustChangePassword)
     return (
       <main className="account-security-gate">
         <CollegeLogo size={54} />
-        <h1>Secure your college account</h1>
-        <p>
-          {user.mustChangePassword
-            ? "Choose your own password before entering the portal."
-            : "Complete authenticator setup to protect your college access."}
-        </p>
-        {user.mustChangePassword ? (
-          <PasswordView
-            notify={setToast}
-            onChanged={authenticate}
-            mfaEnabled={user.mfaEnabled}
-          />
-        ) : (
-          <AuthenticatorSettings user={user} onChanged={authenticate} />
-        )}
+        <h1>Welcome to your college account</h1>
+        <p>Set a personal password to continue to your workspace.</p>
+        <PasswordView
+          notify={setToast}
+          onChanged={authenticate}
+          firstLogin
+        />
         <button className="btn secondary" onClick={logout}>
           Sign out
         </button>
@@ -444,12 +432,7 @@ export function SchoolApp() {
   else if (page === "password")
     content = (
       <>
-        <PasswordView
-          notify={setToast}
-          onChanged={authenticate}
-          mfaEnabled={user.mfaEnabled}
-        />
-        <AuthenticatorSettings user={user} onChanged={authenticate} />
+        <PasswordView notify={setToast} onChanged={authenticate} />
       </>
     );
   else if (page === "profile")

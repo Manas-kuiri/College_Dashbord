@@ -6,8 +6,6 @@ process.env.MONGODB_URI = "mongodb://127.0.0.1:27017/test-double";
 process.env.MONGODB_DB =
   "workspace_test_" + crypto.randomUUID().replaceAll("-", "");
 process.env.APP_ORIGIN = "http://localhost:5173";
-process.env.REQUIRE_MFA_ROLES = "";
-process.env.AUTH_ENCRYPTION_KEY = "11".repeat(32);
 const { database, transaction, closeDatabase } = await import("../db");
 const { initializeDatabase } = await import("../db/schema");
 const { ensureCollegeCatalog } = await import("../server/college-catalog");

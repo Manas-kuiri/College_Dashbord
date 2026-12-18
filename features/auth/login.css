@@ -7,7 +7,10 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   padding: 0 clamp(20px, 4.5vw, 72px);
   color: #fff;
   font-size: 0.9375rem;
@@ -115,6 +118,7 @@
 }
 .rc-login-main {
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 424px);
   gap: clamp(40px, 6vw, 112px);
@@ -741,39 +745,21 @@
   }
 }
 @media (max-width: 860px) {
+  .college-login {
+    padding-inline: clamp(14px, 4vw, 28px);
+  }
   .rc-login-main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 28px;
+    gap: 0;
+    padding-block: 8px;
   }
   .rc-campus-story {
-    max-width: 540px;
-    width: 100%;
-    justify-self: center;
-    padding-block: 0;
-  }
-  .rc-campus-copy {
-    padding: 18px 0 0;
-  }
-  .rc-campus-copy h1 {
-    font-size: 2rem;
-    margin: 10px 0 14px;
-  }
-  .rc-campus-copy > .rc-overline,
-  .rc-campus-bottom {
     display: none;
-  }
-  .rc-campus-copy > p {
-    max-width: 500px;
-    font-size: 0.875rem;
-  }
-  .rc-photo-picker {
-    margin-top: 18px;
   }
   .rc-signin-section {
     max-width: 540px;
     justify-self: center;
-    padding: 28px;
+    padding: 20px 24px;
   }
   .rc-login-backdrop .campus-backdrop-shade {
     background: linear-gradient(#082b24b3, #082b2499 45%, #082b24cc);
@@ -784,6 +770,7 @@
   .rc-login-footer {
     justify-content: center;
     text-align: center;
+    padding-block: 8px;
   }
   .rc-field input,
   .rc-field select {
@@ -795,7 +782,7 @@
     padding-inline: 18px;
   }
   .rc-login-header {
-    min-height: 84px;
+    min-height: 64px;
     gap: 12px;
   }
   .rc-college-identity {
@@ -837,16 +824,49 @@
     display: none;
   }
   .rc-signin-section {
-    padding: 24px 20px;
-    border-radius: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
   }
-  .rc-quick-roles button {
-    flex-direction: column;
-    gap: 5px;
-    min-height: 56px;
+  .rc-signin-topline {
+    margin-bottom: 8px;
   }
   .rc-welcome h2 {
-    font-size: 1.625rem;
+    margin-block: 3px 5px;
+  }
+  .rc-login-form {
+    margin-top: 10px;
+  }
+  .rc-quick-roles {
+    margin-bottom: 9px;
+  }
+  .rc-quick-roles button {
+    flex-direction: row;
+    gap: 5px;
+    min-height: 38px;
+    padding: 4px;
+    font-size: 0.6875rem;
+  }
+  .rc-field {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .rc-field input,
+  .rc-field select {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+  .rc-role-hint {
+    margin: -3px 0 8px;
+  }
+  .rc-login-support {
+    margin-bottom: 8px;
+  }
+  .rc-signin-button {
+    min-height: 42px;
+    padding-block: 8px;
+  }
+  .rc-login-footer {
+    padding-block: 4px;
   }
   .rc-login-footer > span:last-child {
     display: none;
@@ -871,6 +891,42 @@
   .rc-access-note {
     margin-top: 14px;
     padding-top: 12px;
+  }
+}
+@media (max-height: 700px) {
+  .rc-campus-story {
+    display: none;
+  }
+  .rc-login-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 8px;
+  }
+  .rc-signin-section {
+    width: min(100%, 460px);
+    justify-self: center;
+    padding-block: 14px;
+  }
+  .rc-signin-topline {
+    margin-bottom: 8px;
+  }
+  .rc-login-form {
+    margin-top: 10px;
+  }
+  .rc-quick-roles {
+    margin-bottom: 8px;
+  }
+  .rc-field {
+    margin-bottom: 8px;
+  }
+  .rc-role-hint {
+    margin-bottom: 8px;
+  }
+  .rc-login-support {
+    margin-bottom: 8px;
+  }
+  .rc-login-footer {
+    padding-block: 4px;
   }
 }
 .college-login[data-motion="off"] *,

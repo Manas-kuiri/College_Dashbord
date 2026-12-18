@@ -41,7 +41,6 @@ export function Login({
   const [role, setRole] = useState<Role>("principal"),
     [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
-    [code, setCode] = useState(""),
     [show, setShow] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -268,23 +267,6 @@ export function Login({
                     >
                       <Icon name={show ? "EyeOff" : "Eye"} size={18} />
                     </button>
-                  </div>
-                </label>
-                <label className="rc-field" htmlFor="login-code">
-                  <span>
-                    Authenticator / recovery code <small>(if enabled)</small>
-                  </span>
-                  <div className="rc-input">
-                    <Icon name="ShieldCheck" size={18} />
-                    <input
-                      id="login-code"
-                      name="code"
-                      autoComplete="one-time-code"
-                      maxLength={32}
-                      value={code}
-                      onChange={(event) => setCode(event.target.value)}
-                      placeholder="Code from your authenticator"
-                    />
                   </div>
                 </label>
                 <div className="rc-login-support">

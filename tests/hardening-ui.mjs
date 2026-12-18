@@ -18,8 +18,6 @@ const { createRoot } = await import("react-dom/client");
 const { CollectPayment } = await import("../features/school/Payments.tsx");
 const { Results, AttendanceView } =
   await import("../features/school/Academics.tsx");
-const { AuthenticatorSettings } =
-  await import("../features/auth/AuthenticatorSettings.tsx");
 const { SchoolApp } = await import("../components/dashboard/SchoolApp.tsx");
 const { today } = await import("../lib/utils.ts");
 const root = createRoot(document.getElementById("root"));
@@ -209,81 +207,25 @@ try {
     role: "principal",
     assignedClasses: [],
     assignedSubjects: [],
-    mfaEnabled: false,
   };
-  let requests = [],
-    changed = 0;
-  const recovery = Array.from({ length: 8 }, (_, i) => `RECOVERY-${i}`);
-  globalThis.fetch = async (url, init) => {
-    assert.equal(url, "/api/security");
-    const body = JSON.parse(init.body);
-    requests.push(body);
-    return Response.json(
-      body.action === "begin"
-        ? { secret: "JBSWY3DPEHPK3PXP" }
-        : { recoveryCodes: recovery },
-    );
+  let paths = [];
+  globalThis.fetch = async (url) => {
+    paths.push(url);
+    assert.equal(url, "/api/auth");
+    return Response.json({ user: { ...user, mustChangePassword: true } });
   };
-  await render(AuthenticatorSettings, { user, onChanged: () => changed++ });
-  await change(
-    document.querySelector('input[type="password"]'),
-    "ChosenPassword-2026",
-  );
-  await submit();
+  await render(SchoolApp, {});
   check(
-    document
-      .querySelector(".authenticator-secret")
-      .textContent.includes("JBSWY3DPEHPK3PXP") &&
-      requests[0].action === "begin",
-    "Authenticator enrollment presents a manual setup key after password verification",
-  );
-  await change(
-    document.querySelector('input[autocomplete="one-time-code"]'),
-    "123456",
-  );
-  await submit();
-  check(
-    requests[1].action === "enable" &&
-      requests[1].code === "123456" &&
-      document.querySelectorAll(".recovery-codes li").length === 8,
-    "Enrollment sends the verification code and displays the returned recovery codes",
+    paths.length === 1 &&
+      paths[0] === "/api/auth" &&
+      document.body.textContent.includes("Welcome to your college account"),
+    "First login blocks college data and displays the password-change step",
   );
   check(
-    !document.body.textContent.includes("JBSWY3DPEHPK3PXP") &&
-      button("Continue to my account").disabled &&
-      changed === 0,
-    "Enrollment hides the setup key and waits for recovery-code acknowledgement",
+    document.getElementById("newPassword").minLength === 12 &&
+      document.getElementById("currentPassword").minLength === 8,
+    "New passwords require 12 characters while existing legacy passwords remain usable for the change",
   );
-  await act(async () =>
-    document.querySelector('input[type="checkbox"]').click(),
-  );
-  await act(async () => button("Continue to my account").click());
-  check(
-    changed === 1 && !document.querySelector(".recovery-codes"),
-    "Acknowledging saved recovery codes continues and clears their display",
-  );
-
-  for (const flag of ["mustChangePassword", "mfaSetupRequired"]) {
-    let paths = [];
-    globalThis.fetch = async (url) => {
-      paths.push(url);
-      assert.equal(url, "/api/auth");
-      return Response.json({ user: { ...user, [flag]: true } });
-    };
-    await render(SchoolApp, {});
-    check(
-      paths.length === 1 &&
-        paths[0] === "/api/auth" &&
-        document.body.textContent.includes("Secure your college account"),
-      `${flag} blocks loading college data and displays the required security step`,
-    );
-    if (flag === "mustChangePassword")
-      check(
-        document.getElementById("newPassword").minLength === 12 &&
-          document.getElementById("currentPassword").minLength === 8,
-        "New passwords require 12 characters while existing legacy passwords remain usable for the change",
-      );
-  }
   console.log(`\n${checks} security, payment and academic UI checks passed.`);
 } finally {
   await act(async () => root.unmount());

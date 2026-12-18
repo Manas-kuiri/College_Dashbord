@@ -91,7 +91,7 @@ async function main() {
     `Restore verified: ${result.records} records across ${result.collections} collections in ${result.database}.`,
   );
   console.log(
-    "Live configuration was not changed. Preserve the matching .college-auth-key, then verify admissions, receipts, reports and sign-in in an isolated test instance before switching.",
+    "Live configuration was not changed. Preserve the matching .college-backup-key, then verify admissions, receipts, reports and sign-in in an isolated test instance before switching.",
   );
 }
 if (

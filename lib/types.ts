@@ -27,8 +27,6 @@ export interface Department {
 }
 export interface User {
   mustChangePassword?: boolean;
-  mfaEnabled?: boolean;
-  mfaSetupRequired?: boolean;
   id: string;
   name: string;
   email: string;

@@ -3,7 +3,6 @@ import { departmentBatchScope } from "./catalog";
 import { database } from "@/db";
 import type { User } from "@/lib/types";
 import { hashPassword, verifyPassword, sha, hex } from "@/lib/passwords";
-import { mfaRequiredFor } from "./mfa";
 export { hashPassword, verifyPassword, sha, hex };
 export async function currentUser(request: Request): Promise<User | null> {
   const token = request.headers
@@ -34,13 +33,11 @@ export async function currentUser(request: Request): Promise<User | null> {
     return null;
   const user = await scopedPublicUser(row);
   if (
-    !["/api/auth", "/api/security"].includes(new URL(request.url).pathname) &&
-    (user.mustChangePassword || user.mfaSetupRequired)
+    new URL(request.url).pathname !== "/api/auth" &&
+    user.mustChangePassword
   )
     throw new ApiError(
-      user.mustChangePassword
-        ? "Change your temporary password before accessing college data."
-        : "Set up your authenticator before accessing college data.",
+      "Change your temporary password before accessing college data.",
       403,
     );
   return user;
@@ -66,8 +63,6 @@ export function publicUser(row: any): User {
   return {
     id: row.id,
     mustChangePassword: !!row.must_change_password,
-    mfaEnabled: !!row.mfa_secret,
-    mfaSetupRequired: mfaRequiredFor(row.role) && !row.mfa_secret,
     name: row.name,
     email: row.email,
     loginId: row.login_id || null,

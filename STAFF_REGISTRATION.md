@@ -37,7 +37,7 @@ Open **Accounts & approvals**, choose **Review**, and read the complete registra
 
 Approval requires the current form revision. If Office changes the form while it is being reviewed, approval is rejected until the latest version is opened. Reject or suspend with a reason when appropriate. Office can correct and resubmit rejected forms; it cannot approve them.
 
-The temporary password's seven-day validity starts on approval. Share credentials privately with the verified staff member. First login requires a personal password change; roles subject to the existing MFA policy must also enroll an authenticator. No email is sent automatically.
+The temporary password's seven-day validity starts on approval. Share credentials privately with the verified staff member. First login requires a personal password change. No email is sent automatically.
 
 ## 3. Corrections and personal view
 
