@@ -153,7 +153,7 @@ npm run build
 npm start
 ```
 
-এই সংস্করণে **৩৩৬টি API logic, ১৬৯টি React UI এবং ৭টি backup safety check** পাস করেছে; TypeScript ও build-ও পাস করেছে। এখানে আসল MongoDB process `Operation not permitted` দিয়ে বন্ধ হয়েছে। **তোমার Atlas connection, real transaction/index, পূর্ণ backup/restore এবং production load যাচাই করা হয়নি।** আলাদা test database-এ যাচাই করে live rollout করো।
+আগের release-এর test count এই পরিবর্তনের জন্য প্রযোজ্য নয়। এই branch deploy করার আগে উপরের command-গুলো চালিয়ে TypeScript, UI, API logic, backup safety এবং build যাচাই করো। আসল MongoDB/Atlas transaction ও backup/restore-এর জন্য আলাদা test database-এ restore drill করো।
 
 | সমস্যা                                | কী করবে                                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------ |
