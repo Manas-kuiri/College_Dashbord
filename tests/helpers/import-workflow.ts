@@ -3,11 +3,11 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdtemp, writeFile, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { database, mongo } from "../../db";
+import { database, mongo } from "../../backend/db";
 import {
   importSQLite,
   legacySQLiteTables,
-} from "../../scripts/lib/import-sqlite";
+} from "../../backend/scripts/lib/import-sqlite";
 
 export async function verifyImport(
   check: (condition: unknown, label: string) => void,

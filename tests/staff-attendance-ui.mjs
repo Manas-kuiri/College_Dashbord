@@ -17,11 +17,11 @@ Object.defineProperty(globalThis, "navigator", {
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const { MyStaffAttendance } =
-  await import("../features/attendance/MyStaffAttendance.tsx");
+  await import("../frontend/features/attendance/MyStaffAttendance.tsx");
 const { StaffAttendanceReport } =
-  await import("../features/attendance/StaffAttendanceReport.tsx");
+  await import("../frontend/features/attendance/StaffAttendanceReport.tsx");
 const { WorkspaceHero } =
-  await import("../components/dashboard/WorkspaceHero.tsx");
+  await import("../frontend/components/dashboard/WorkspaceHero.tsx");
 const { navigationFor, rolePages } = await import("../lib/access.ts");
 const { attendanceTime, attendanceDuration } =
   await import("../lib/staff-attendance.ts");

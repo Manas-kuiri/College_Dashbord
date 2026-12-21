@@ -28,12 +28,12 @@ process.env.MONGODB_DB =
 process.env.APP_ORIGIN = "http://localhost:5173";
 // Keep backup encryption isolated from any local installation configuration.
 process.env.BACKUP_ENCRYPTION_KEY = "22".repeat(32);
-const { initializeDatabase } = await import("../db/schema");
-const { database, closeDatabase, transaction, mongo } = await import("../db");
-const { ensureCollegeCatalog } = await import("../server/college-catalog");
-const { provisionPrincipal } = await import("../server/bootstrap");
+const { initializeDatabase } = await import("../backend/db/schema");
+const { database, closeDatabase, transaction, mongo } = await import("../backend/db");
+const { ensureCollegeCatalog } = await import("../backend/server/college-catalog");
+const { provisionPrincipal } = await import("../backend/server/bootstrap");
 const { hashPassword, verifyPassword } = await import("../lib/passwords");
-const { dispatchRequest } = await import("../server/api");
+const { dispatchRequest } = await import("../backend/server/api");
 const db = database();
 let checks = 0;
 function check(condition: unknown, label: string) {
@@ -44,7 +44,7 @@ function check(condition: unknown, label: string) {
 try {
   await initializeDatabase();
   await ensureCollegeCatalog();
-  const { ensureStaffOffices } = await import("../server/staff-offices");
+  const { ensureStaffOffices } = await import("../backend/server/staff-offices");
   await ensureStaffOffices();
   const { verifyStudentPasswordFormat } =
     await import("./helpers/student-credentials");

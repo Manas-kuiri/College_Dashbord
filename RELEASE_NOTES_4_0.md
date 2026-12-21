@@ -31,7 +31,7 @@ This release extends the Atlas project with 14 role-scoped workspaces. Run `npm 
 
 ## Design and organization
 
-Workflow services are separated under `server/work/`, authenticated routes under `server/routes/`, shared action definitions under `lib/workspace.ts`, and React screens/forms under `features/work/`. Forms use labels, keyboard-accessible controls, visible errors, explicit attendance selections and optimistic concurrency checks. The new workspace offers Bengali/English navigation, primary actions and common form labels; legacy screens and some explanatory text retain their original language.
+Workflow services are separated under `backend/server/work/`, authenticated routes under `backend/server/routes/`, shared action definitions under `lib/workspace.ts`, and React screens/forms under `frontend/features/work/`. Forms use labels, keyboard-accessible controls, visible errors, explicit attendance selections and optimistic concurrency checks. The new workspace offers Bengali/English navigation, primary actions and common form labels; legacy screens and some explanatory text retain their original language.
 
 PDFs use bundled Latin/Bengali fonts and a QR renderer. Public QR verification exposes document validity, not the student's identity. Private API responses and PDFs remain network-only in the PWA. Offline public notices may be stale; withdrawal takes effect online immediately and on disconnected devices after their next successful refresh.
 

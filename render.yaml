@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: raghunathpur-college-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: COLLEGE_WORKER_ENABLED
+        value: "0"

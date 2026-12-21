@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { pbkdf2Sync } from "node:crypto";
 import { mock } from "node:test";
-import { database, transaction } from "../../db";
+import { database, transaction } from "../../backend/db";
 import { hashPassword, verifyPassword } from "../../lib/passwords";
 import { attendanceDay } from "../../lib/staff-attendance";
 import {
@@ -9,9 +9,9 @@ import {
   resultReportRows,
   unknownSemester,
 } from "../../lib/academic-reports";
-import { dispatchRequest } from "../../server/api";
-import { sessionCookie } from "../../server/security";
-import { setupSecurity } from "../../scripts/lib/security-setup";
+import { dispatchRequest } from "../../backend/server/api";
+import { sessionCookie } from "../../backend/server/security";
+import { setupSecurity } from "../../backend/scripts/lib/security-setup";
 
 export async function verifyHardening(
   check: (condition: unknown, label: string) => void,

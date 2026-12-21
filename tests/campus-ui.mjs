@@ -21,12 +21,12 @@ dom.window.HTMLDialogElement.prototype.close = function () {
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const { DailyProgress } =
-  await import("../features/progress/DailyProgress.tsx");
+  await import("../frontend/features/progress/DailyProgress.tsx");
 const { CollegeCalendar } =
-  await import("../features/campus/CollegeCalendar.tsx");
-const { CollegeEvents } = await import("../features/campus/CollegeEvents.tsx");
+  await import("../frontend/features/campus/CollegeCalendar.tsx");
+const { CollegeEvents } = await import("../frontend/features/campus/CollegeEvents.tsx");
 const { CalendarEntryForm } =
-  await import("../features/campus/CalendarEntryForm.tsx");
+  await import("../frontend/features/campus/CalendarEntryForm.tsx");
 const { navigationFor } = await import("../lib/access.ts");
 const { today } = await import("../lib/utils.ts");
 const root = createRoot(document.getElementById("root"));

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { database, transaction } from "../../db";
-import { dispatchRequest } from "../../server/api";
-import { sessionCookie, hashPassword } from "../../server/security";
+import { database, transaction } from "../../backend/db";
+import { dispatchRequest } from "../../backend/server/api";
+import { sessionCookie, hashPassword } from "../../backend/server/security";
 import { attendanceDay } from "../../lib/staff-attendance";
-import { ensureStaffOffices } from "../../server/staff-offices";
+import { ensureStaffOffices } from "../../backend/server/staff-offices";
 import { staffProfile, uploadStaff } from "../staff-fixtures.mjs";
 
 export async function verifyStaffRegistration(

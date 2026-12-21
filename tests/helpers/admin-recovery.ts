@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { mock } from "node:test";
-import { database, transaction } from "../../db";
+import { database, transaction } from "../../backend/db";
 import { hashPassword, verifyPassword } from "../../lib/passwords";
 import {
   listAdministrators,
   resetAdministratorPassword,
-} from "../../scripts/reset-admin";
-import { dispatchRequest } from "../../server/api";
+} from "../../backend/scripts/reset-admin";
+import { dispatchRequest } from "../../backend/server/api";
 
 export async function verifyAdminRecovery(
   check: (value: unknown, label: string) => void,

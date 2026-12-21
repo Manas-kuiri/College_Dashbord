@@ -20,14 +20,14 @@ dom.window.HTMLDialogElement.prototype.close = function () {
 };
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { BatchPicker } = await import("../features/college/BatchPicker.tsx");
-const { Promotion } = await import("../features/school/Students.tsx");
+const { BatchPicker } = await import("../frontend/features/college/BatchPicker.tsx");
+const { Promotion } = await import("../frontend/features/school/Students.tsx");
 const { navigationFor, canWriteModule } = await import("../lib/access.ts");
-const { Login } = await import("../features/auth/Login.tsx");
-const { RecordManager } = await import("../features/school/RecordManager.tsx");
-const { Services } = await import("../features/college/Services.tsx");
-const { Coursework } = await import("../features/college/Coursework.tsx");
-const { Library } = await import("../features/college/Library.tsx");
+const { Login } = await import("../frontend/features/auth/Login.tsx");
+const { RecordManager } = await import("../frontend/features/school/RecordManager.tsx");
+const { Services } = await import("../frontend/features/college/Services.tsx");
+const { Coursework } = await import("../frontend/features/college/Coursework.tsx");
+const { Library } = await import("../frontend/features/college/Library.tsx");
 const root = createRoot(document.getElementById("root"));
 const user = {
   id: "student-user",

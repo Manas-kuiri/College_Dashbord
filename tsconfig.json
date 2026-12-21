@@ -12,19 +12,17 @@
     "resolveJsonModule": true,
     "allowJs": true,
     "paths": {
+      "@/components/*": ["./frontend/components/*"],
+      "@/features/*": ["./frontend/features/*"],
+      "@/hooks/*": ["./frontend/hooks/*"],
       "@/*": ["./*"]
     },
     "types": ["node"]
   },
   "include": [
-    "src",
-    "server",
-    "db",
-    "features",
-    "components",
+    "frontend",
+    "backend",
     "lib",
-    "hooks",
-    "scripts",
     "tests/atlas-integration.ts",
     "tests/workspace-integration.ts",
     "vite.config.ts"

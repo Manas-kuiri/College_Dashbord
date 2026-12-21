@@ -20,9 +20,9 @@ dom.window.HTMLDialogElement.prototype.close = function () {
 };
 const { createElement: h, act } = await import("react"),
   { createRoot } = await import("react-dom/client");
-const { WorkWorkspace } = await import("../features/work/WorkWorkspace.tsx");
+const { WorkWorkspace } = await import("../frontend/features/work/WorkWorkspace.tsx");
 const { parseCSV, registrationRows } =
-  await import("../features/work/BulkImport.tsx");
+  await import("../frontend/features/work/BulkImport.tsx");
 const { navigationFor } = await import("../lib/access.ts");
 const root = createRoot(document.getElementById("root"));
 let checks = 0,

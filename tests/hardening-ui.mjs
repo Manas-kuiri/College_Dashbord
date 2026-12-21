@@ -15,10 +15,10 @@ Object.defineProperty(globalThis, "navigator", {
 });
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { CollectPayment } = await import("../features/school/Payments.tsx");
+const { CollectPayment } = await import("../frontend/features/school/Payments.tsx");
 const { Results, AttendanceView } =
-  await import("../features/school/Academics.tsx");
-const { SchoolApp } = await import("../components/dashboard/SchoolApp.tsx");
+  await import("../frontend/features/school/Academics.tsx");
+const { SchoolApp } = await import("../frontend/components/dashboard/SchoolApp.tsx");
 const { today } = await import("../lib/utils.ts");
 const root = createRoot(document.getElementById("root"));
 let checks = 0,

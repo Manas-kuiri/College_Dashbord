@@ -16,9 +16,9 @@ Object.defineProperty(globalThis, "navigator", {
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const { StudentRegistration } =
-  await import("../features/admissions/StudentRegistration.tsx");
+  await import("../frontend/features/admissions/StudentRegistration.tsx");
 const { StudentDetails } =
-  await import("../features/admissions/StudentDetails.tsx");
+  await import("../frontend/features/admissions/StudentDetails.tsx");
 const root = createRoot(document.getElementById("root"));
 const school = {
   students: [],

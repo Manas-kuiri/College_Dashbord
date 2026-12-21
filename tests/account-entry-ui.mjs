@@ -21,10 +21,10 @@ dom.window.HTMLDialogElement.prototype.close = function () {
 };
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { AccountEntry } = await import("../features/access/AccountEntry.tsx");
-const { AccessManager } = await import("../features/access/AccessManager.tsx");
+const { AccountEntry } = await import("../frontend/features/access/AccountEntry.tsx");
+const { AccessManager } = await import("../frontend/features/access/AccessManager.tsx");
 const { MyStaffRegistration } =
-  await import("../features/staff/StaffDetails.tsx");
+  await import("../frontend/features/staff/StaffDetails.tsx");
 const { navigationFor } = await import("../lib/access.ts");
 const root = createRoot(document.getElementById("root"));
 const departments = [

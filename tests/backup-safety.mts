@@ -3,9 +3,9 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, readFile, writeFile, rm, access } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { decryptBackup, encryptBackup } from "../scripts/lib/backup-crypto";
-import { validateRestoreTarget } from "../scripts/db-restore";
-import { assertNoIncompleteRestore } from "../db/schema";
+import { decryptBackup, encryptBackup } from "../backend/scripts/lib/backup-crypto";
+import { validateRestoreTarget } from "../backend/scripts/db-restore";
+import { assertNoIncompleteRestore } from "../backend/db/schema";
 import type { Db } from "mongodb";
 
 const folder = await mkdtemp(join(tmpdir(), "college-backup-test-"));

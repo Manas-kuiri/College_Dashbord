@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
-import { database, transaction } from "../../db";
+import { database, transaction } from "../../backend/db";
 import { attendanceDay } from "../../lib/staff-attendance";
 import type { Role } from "../../lib/types";
 import {
   sessionCookie,
   scopedPublicUser,
   userWithDepartment,
-} from "../../server/security";
+} from "../../backend/server/security";
 import {
   markOwnAttendance,
   ownAttendance,
-} from "../../server/staff-attendance";
+} from "../../backend/server/staff-attendance";
 
 export async function verifyStaffAttendance({
   api,
@@ -443,7 +443,7 @@ export async function verifyStaffAttendance({
       })) === 0,
     "An unupgraded database cannot accept attendance without the required indexes",
   );
-  const { initializeDatabase } = await import("../../db/schema");
+  const { initializeDatabase } = await import("../../backend/db/schema");
   await initializeDatabase();
   check(
     (await api(path, principal)).data.entries.length === 1 &&

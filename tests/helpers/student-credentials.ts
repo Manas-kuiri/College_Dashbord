@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { generateStudentPassword } from "../../server/student-credentials";
+import { generateStudentPassword } from "../../backend/server/student-credentials";
 
 export function verifyStudentPasswordFormat(
   check: (value: unknown, label: string) => void,

@@ -6,11 +6,11 @@ process.env.MONGODB_URI = "mongodb://127.0.0.1:27017/test-double";
 process.env.MONGODB_DB =
   "workspace_test_" + crypto.randomUUID().replaceAll("-", "");
 process.env.APP_ORIGIN = "http://localhost:5173";
-const { database, transaction, closeDatabase } = await import("../db");
-const { initializeDatabase } = await import("../db/schema");
-const { ensureCollegeCatalog } = await import("../server/college-catalog");
-const { ensureWorkspaceUpgrade } = await import("../server/work/upgrade");
-const { dispatchRequest } = await import("../server/api");
+const { database, transaction, closeDatabase } = await import("../backend/db");
+const { initializeDatabase } = await import("../backend/db/schema");
+const { ensureCollegeCatalog } = await import("../backend/server/college-catalog");
+const { ensureWorkspaceUpgrade } = await import("../backend/server/work/upgrade");
+const { dispatchRequest } = await import("../backend/server/api");
 const { sha } = await import("../lib/passwords");
 const { photoBytes, admissionProfile } =
   await import("./admission-fixtures.mjs");
@@ -1166,7 +1166,7 @@ try {
     manualVoid.status === 403,
     "Online receipt cannot be manually voided without a confirmed refund",
   );
-  const { runGatewayJobs } = await import("../server/work/gateway");
+  const { runGatewayJobs } = await import("../backend/server/work/gateway");
   await transaction(async () => {
     await db.update(
       "work_items",

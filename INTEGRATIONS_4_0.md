@@ -47,7 +47,7 @@ npm run ops:check
 
 Use Windows Task Scheduler or your hosting scheduler:
 
-- Nightly task: program `node.exe`, arguments `--import tsx scripts/operations.ts backup`, **Start in** the exact project folder.
+- Nightly task: program `node.exe`, arguments `--import tsx backend/scripts/operations.ts backup`, **Start in** the exact project folder.
 - Hourly task: the same command with `check` instead of `backup`.
 - Run using the service account that can read the project environment/key files and write the backup destination. Capture scheduler output and configure host-level failed-task alerts.
 
@@ -61,10 +61,10 @@ The service worker registers in production builds and requires HTTPS, apart from
 
 ## Architecture and permissions
 
-- `server/work/`: separate attendance, enrollment, exams, documents/PDF, people, timetable, campus services, import, task and payment services.
-- `server/routes/work.ts`: same-origin authenticated API; each operation has server-side role/scope checks.
+- `backend/server/work/`: separate attendance, enrollment, exams, documents/PDF, people, timetable, campus services, import, task and payment services.
+- `backend/server/routes/work.ts`: same-origin authenticated API; each operation has server-side role/scope checks.
 - `lib/workspace.ts`: UI action/form definitions. These are not a security boundary; server policies remain authoritative.
-- `features/work/`: shared accessible form/card workspace, bulk import and install control.
+- `frontend/features/work/`: shared accessible form/card workspace, bulk import and install control.
 - `work_items`: typed-by-kind workflow documents, unique domain keys and optimistic versions. Writes share the existing college transaction gate. Academic history uses snapshots; old data is not fabricated.
 - Existing student admission, staff approval and private attendance services remain the entry points for their original operations. Bulk import delegates to them instead of bypassing them.
 

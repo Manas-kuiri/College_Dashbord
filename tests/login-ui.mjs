@@ -23,7 +23,7 @@ dom.window.matchMedia = () => ({
 });
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { Login } = await import("../features/auth/Login.tsx");
+const { Login } = await import("../frontend/features/auth/Login.tsx");
 const { roleLabels } = await import("../lib/access.ts");
 const root = createRoot(document.getElementById("root"));
 let key = 0,

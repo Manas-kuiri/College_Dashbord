@@ -22,7 +22,7 @@ dom.window.HTMLDialogElement.prototype.close = function () {
 };
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { AccessManager } = await import("../features/access/AccessManager.tsx");
+const { AccessManager } = await import("../frontend/features/access/AccessManager.tsx");
 const root = createRoot(document.getElementById("root"));
 const school = { students: [], payments: [], attendance: [], records: [] };
 const account = (id, role, status = "pending") => ({

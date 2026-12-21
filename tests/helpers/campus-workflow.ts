@@ -1,4 +1,4 @@
-import { database, transaction } from "../../db";
+import { database, transaction } from "../../backend/db";
 import { calendarDays, eventOnDay, shiftMonth } from "../../lib/campus";
 import { today } from "../../lib/utils";
 
