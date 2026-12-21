@@ -16,6 +16,7 @@ Object.defineProperty(globalThis, "navigator", {
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const { CollectPayment } = await import("../frontend/features/school/Payments.tsx");
+const { Login } = await import("../frontend/features/auth/Login.tsx");
 const { Results, AttendanceView } =
   await import("../frontend/features/school/Academics.tsx");
 const { SchoolApp } = await import("../frontend/components/dashboard/SchoolApp.tsx");
@@ -208,6 +209,12 @@ try {
     assignedClasses: [],
     assignedSubjects: [],
   };
+  await render(Login, { onLogin: () => {}, loginEnabled: true });
+  check(
+    !document.getElementById("login-code") &&
+      !document.querySelector('input[autocomplete="one-time-code"]'),
+    "Login form requests only account email/ID and password",
+  );
   let paths = [];
   globalThis.fetch = async (url) => {
     paths.push(url);

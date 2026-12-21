@@ -2,6 +2,8 @@
 
 This release extends the Atlas project with 14 role-scoped workspaces. Run `npm run db:setup` before starting the upgraded server. It adds the workflow collection/indexes and an idempotent snapshot of each active student's known current enrollment. It does not reconstruct unknown past semesters or replace accounts.
 
+Authentication uses account email/ID and password only. Database setup clears legacy authenticator enrollment and recovery-code data while preserving account passwords and college records.
+
 ## Included workflows
 
 | Area                    | New behavior                                                                                                                                                                                                    |

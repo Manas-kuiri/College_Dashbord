@@ -81,7 +81,7 @@ Create a separate copy of the app with a separate port/origin and its `.env` poi
 Confirm:
 
 - Source/restore record counts match; the command verifies every collection count recorded in the manifest.
-- A Principal and a student can sign in with their passwords. Old sessions do not work. Password owner recovery behaves as intended.
+- A Principal and a student can sign in with their account ID/email and password only. Old sessions do not work. Password owner recovery behaves as intended.
 - Sample student and staff photos, signatures and documents open only for permitted accounts. Pending staff stay pending; removed staff cannot sign in; staff profile revisions and joining dates match.
 - Fee balances, paid/voided receipts and void audit details match.
 - Historical semester marks and attendance are intact after promotions.

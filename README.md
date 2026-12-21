@@ -55,7 +55,7 @@ npm run db:setup
 npm run dev
 ```
 
-Setup adds workflow, staff profile/file collections, indexes and missing office choices, records a current enrollment snapshot, and applies pending security migrations without deleting college records or replacing stored passwords. The first security upgrade revokes existing sessions and requires existing users to choose a new password at their next login. Repeating setup does not reset a completed password change.
+Setup adds workflow, staff profile/file collections, indexes and missing office choices, records a current enrollment snapshot, and applies pending security migrations without deleting college records or replacing stored passwords. The security migration disables and clears legacy authenticator enrollment and recovery-code data, revokes existing sessions, and requires existing users to choose a new password at their next login. All roles use account email/ID and password only. Repeating setup does not reset a completed password change.
 
 For a first upgrade from 3.3 or earlier, setup creates the private backup key. Back it up separately. The portal refuses startup until security and v4 workspace setup have completed. **Do not run `setup:principal` again for an existing college.** Open the URL printed by the server, normally **http://localhost:5173**.
 

@@ -97,7 +97,7 @@ export async function verifyHardening(
     });
   });
   const actor = actors.b.cookie;
-  const login = (who: string, code?: string) =>
+  const login = (who: string) =>
     api("/api/auth", "", {
       action: "login",
       role:
@@ -108,7 +108,6 @@ export async function verifyHardening(
             : "principal",
       email: actors[who].email,
       password,
-      ...(code ? { code } : {}),
     });
 
   requireOK(
@@ -472,6 +471,20 @@ export async function verifyHardening(
     (await db.find("users")).map((row) => [row.id, row.password_hash]),
   );
   const studentCount = await db.count("students");
+  await transaction(() =>
+    db.update(
+      "users",
+      { id: actors.b.id },
+      {
+        mfa_secret: "legacy-encrypted-authenticator-secret",
+        mfa_pending_secret: "legacy-pending-secret",
+        mfa_pending_expires: Date.now() + 600000,
+        mfa_last_step: 123456,
+        mfa_recovery_hashes: ["legacy-recovery-hash"],
+        mfa_enabled_at: new Date().toISOString(),
+      },
+    ),
+  );
   await setupSecurity();
   check(
     (await db.first("users", { id: actors.a.id }))?.principal_protected &&
@@ -488,6 +501,23 @@ export async function verifyHardening(
       (await db.count("sessions")) === 0,
     "First security setup preserves credentials and students while revoking old sessions",
   );
+  const migrated = await db.first("users", { id: actors.b.id });
+  check(
+    migrated?.mfa_secret === null &&
+      migrated?.mfa_pending_secret === null &&
+      migrated?.mfa_pending_expires === null &&
+      migrated?.mfa_last_step === -1 &&
+      Array.isArray(migrated?.mfa_recovery_hashes) &&
+      migrated?.mfa_recovery_hashes.length === 0 &&
+      migrated?.mfa_enabled_at === null,
+    "Database setup clears legacy authenticator data from existing accounts",
+  );
+  const passwordOnlyLogin = await login("b");
+  check(
+    passwordOnlyLogin.status === 200 && !!passwordOnlyLogin.cookie,
+    "An existing Principal signs in with the existing password after migration",
+  );
+  await transaction(() => db.remove("sessions", { user_id: actors.b.id }));
   await transaction(async () => {
     await db.update(
       "users",

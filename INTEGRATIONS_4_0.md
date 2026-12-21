@@ -63,6 +63,7 @@ The service worker registers in production builds and requires HTTPS, apart from
 
 - `backend/server/work/`: separate attendance, enrollment, exams, documents/PDF, people, timetable, campus services, import, task and payment services.
 - `backend/server/routes/work.ts`: same-origin authenticated API; each operation has server-side role/scope checks.
+- Authentication uses account email/ID and password only; database setup removes legacy authenticator secrets and recovery-code data.
 - `lib/workspace.ts`: UI action/form definitions. These are not a security boundary; server policies remain authoritative.
 - `frontend/features/work/`: shared accessible form/card workspace, bulk import and install control.
 - `work_items`: typed-by-kind workflow documents, unique domain keys and optimistic versions. Writes share the existing college transaction gate. Academic history uses snapshots; old data is not fabricated.
